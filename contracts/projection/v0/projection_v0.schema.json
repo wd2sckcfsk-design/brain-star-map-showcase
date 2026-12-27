@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "xingtu.projection/0.1.0",
+  "title": "Xingtu read-only projection protocol v0 (C1 minimal)",
+  "description": "Downlink messages from Line A projection builder to stateless thin clients (desktop pet / small screen). No scores, no floats, no internal ids, no quotes. Server validates strictly; clients tolerate unknown fields within the same major version.",
+  "type": "object",
+  "required": ["protocol", "schema_version", "msg_type", "seq", "generated_at", "body"],
+  "additionalProperties": false,
+  "properties": {
+    "protocol": { "const": "xingtu.projection" },
+    "schema_version": { "type": "string", "pattern": "^0\\.[0-9]+\\.[0-9]+$" },
+    "msg_type": { "enum": ["snapshot", "task_event", "heartbeat"] },
+    "seq": { "type": "integer", "minimum": 0 },
+    "generated_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?(Z|[+-][0-9]{2}:[0-9]{2})$"
+    },
+    "body": { "type": "object" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "msg_type": { "const": "snapshot" } } },
+      "then": { "properties": { "body": { "$ref": "#/$defs/snapshot" } } }
+    },
+    {
+      "if": { "properties": { "msg_type": { "const": "task_event" } } },
+      "then": { "properties": { "body": { "$ref": "#/$defs/task_event" } } }
+    },
+    {
+      "if": { "properties": { "msg_type": { "const": "heartbeat" } } },
+      "then": { "properties": { "body": { "$ref": "#/$defs/heartbeat" } } }
+    }
+  ],
+  "$defs": {
+    "projection_revision": {
+      "description": "One-way digest derived from kernel state for change detection. Must never equal or embed library_revision.",
+      "type": "string",
+      "pattern": "^pr-[0-9a-f]{16}$"
+    },
+    "snapshot": {
+      "type": "object",
+      "required": [
+        "projection_revision",
+        "expression_state",
+        "intensity",
+        "gate_state",
+        "bubble",
+        "stale_after_s"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "projection_revision": { "$ref": "#/$defs/projection_revision" },
+        "expression_state": {
+          "description": "relaxed=放松 calm=平静 restrained=克制 alert=警戒 isolated=隔离",
+          "enum": ["relaxed", "calm", "restrained", "alert", "isolated"]
+        },
+        "intensity": {
+          "description": "Animation amplitude bucket. Discrete on purpose: no float leaks of ledger values.",
+          "enum": ["low", "mid", "high"]
+        },
+        "gate_state": {
+          "description": "open=正常 cooling=冷却期 hidden=隐藏档",
+          "enum": ["open", "cooling", "hidden"]
+        },
+        "bubble": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "required": ["text", "sensitivity", "ttl_s"],
+              "additionalProperties": false,
+              "properties": {
+                "text": { "type": "string", "minLength": 1, "maxLength": 40 },
+                "sensitivity": {
+                  "description": "personal bubbles are hidden by clients in public display mode",
+                  "enum": ["neutral", "personal"]
+                },
+                "ttl_s": { "type": "integer", "minimum": 3, "maximum": 60 }
+              }
+            }
+          ]
+        },
+        "stale_after_s": {
+          "description": "Client falls back to idle animation if no newer snapshot/heartbeat within this window.",
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 3600
+        }
+      },
+      "allOf": [
+        {
+          "description": "Hidden tier always renders as isolated.",
+          "if": { "properties": { "gate_state": { "const": "hidden" } }, "required": ["gate_state"] },
+          "then": { "properties": { "expression_state": { "const": "isolated" } } }
+        }
+      ]
+    },
+    "task_event": {
+      "type": "object",
+      "required": ["event_key", "origin", "source", "evidence_tier", "celebration"],
+      "additionalProperties": false,
+      "properties": {
+        "event_key": {
+          "description": "Opaque random dedup key minted by the ingest layer. Not a kernel id.",
+          "type": "string",
+          "pattern": "^te-[A-Za-z0-9]{12}$"
+        },
+        "origin": { "enum": ["pc", "mobile", "cloud"] },
+        "source": {
+          "description": "How the completion was asserted. Default self_report.",
+          "enum": ["self_report", "app_sync", "machine_receipt"],
+          "default": "self_report"
+        },
+        "evidence_tier": {
+          "description": "display_only by default. Only the kernel may emit pending_verification / verified_by_kernel after evidence_gate.admit(). Ingest and clients can never raise it.",
+          "enum": ["display_only", "pending_verification", "verified_by_kernel"],
+          "default": "display_only"
+        },
+        "display_label": {
+          "description": "Optional generic label; never the private task title.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "celebration": { "enum": ["none", "small", "medium"] }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "source": { "enum": ["self_report", "app_sync"] } } },
+          "then": { "properties": { "evidence_tier": { "enum": ["display_only"] } } }
+        }
+      ]
+    },
+    "heartbeat": {
+      "type": "object",
+      "required": ["kernel_tag", "projection_revision"],
+      "additionalProperties": false,
+      "properties": {
+        "kernel_tag": { "type": "string", "pattern": "^v[0-9]+\\.[0-9]+(\\.[0-9]+)?(-[a-z0-9]+)?$" },
+        "projection_revision": { "$ref": "#/$defs/projection_revision" }
+      }
+    }
+  }
+}

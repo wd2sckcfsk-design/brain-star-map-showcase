@@ -1,0 +1,123 @@
+{
+  "valid": [
+    {
+      "protocol": "xingtu.projection",
+      "schema_version": "0.1.0",
+      "msg_type": "snapshot",
+      "seq": 41,
+      "generated_at": "2026-12-21T09:30:00+08:00",
+      "body": {
+        "projection_revision": "pr-3f9a0c1d2e4b5a67",
+        "expression_state": "restrained",
+        "intensity": "mid",
+        "gate_state": "cooling",
+        "bubble": { "text": "先把那件事做完吧。", "sensitivity": "neutral", "ttl_s": 8 },
+        "stale_after_s": 120
+      }
+    },
+    {
+      "protocol": "xingtu.projection",
+      "schema_version": "0.1.0",
+      "msg_type": "snapshot",
+      "seq": 42,
+      "generated_at": "2026-12-21T09:31:00+08:00",
+      "body": {
+        "projection_revision": "pr-3f9a0c1d2e4b5a67",
+        "expression_state": "isolated",
+        "intensity": "low",
+        "gate_state": "hidden",
+        "bubble": null,
+        "stale_after_s": 120
+      }
+    },
+    {
+      "protocol": "xingtu.projection",
+      "schema_version": "0.1.0",
+      "msg_type": "task_event",
+      "seq": 43,
+      "generated_at": "2026-12-21T09:32:00+08:00",
+      "body": {
+        "event_key": "te-a1B2c3D4e5F6",
+        "origin": "mobile",
+        "source": "self_report",
+        "evidence_tier": "display_only",
+        "display_label": "完成一项任务",
+        "celebration": "small"
+      }
+    },
+    {
+      "protocol": "xingtu.projection",
+      "schema_version": "0.1.0",
+      "msg_type": "task_event",
+      "seq": 44,
+      "generated_at": "2026-12-21T09:33:00+08:00",
+      "body": {
+        "event_key": "te-Z9y8X7w6V5u4",
+        "origin": "pc",
+        "source": "machine_receipt",
+        "evidence_tier": "verified_by_kernel",
+        "celebration": "medium"
+      }
+    },
+    {
+      "protocol": "xingtu.projection",
+      "schema_version": "0.1.0",
+      "msg_type": "heartbeat",
+      "seq": 45,
+      "generated_at": "2026-12-21T09:34:00+08:00",
+      "body": { "kernel_tag": "v1.0-kernel", "projection_revision": "pr-3f9a0c1d2e4b5a67" }
+    }
+  ],
+  "invalid": [
+    {
+      "_why": "self_report cannot be raised above display_only",
+      "protocol": "xingtu.projection", "schema_version": "0.1.0", "msg_type": "task_event", "seq": 1,
+      "generated_at": "2026-12-21T09:32:00+08:00",
+      "body": { "event_key": "te-a1B2c3D4e5F6", "origin": "mobile", "source": "self_report",
+                "evidence_tier": "verified_by_kernel", "celebration": "small" }
+    },
+    {
+      "_why": "score leak via extra field",
+      "protocol": "xingtu.projection", "schema_version": "0.1.0", "msg_type": "snapshot", "seq": 2,
+      "generated_at": "2026-12-21T09:30:00+08:00",
+      "body": { "projection_revision": "pr-3f9a0c1d2e4b5a67", "expression_state": "calm", "intensity": "mid",
+                "gate_state": "open", "bubble": null, "stale_after_s": 120, "trust": 3 }
+    },
+    {
+      "_why": "float intensity not allowed",
+      "protocol": "xingtu.projection", "schema_version": "0.1.0", "msg_type": "snapshot", "seq": 3,
+      "generated_at": "2026-12-21T09:30:00+08:00",
+      "body": { "projection_revision": "pr-3f9a0c1d2e4b5a67", "expression_state": "calm", "intensity": 0.7,
+                "gate_state": "open", "bubble": null, "stale_after_s": 120 }
+    },
+    {
+      "_why": "bubble over 40 chars",
+      "protocol": "xingtu.projection", "schema_version": "0.1.0", "msg_type": "snapshot", "seq": 4,
+      "generated_at": "2026-12-21T09:30:00+08:00",
+      "body": { "projection_revision": "pr-3f9a0c1d2e4b5a67", "expression_state": "calm", "intensity": "mid",
+                "gate_state": "open", "stale_after_s": 120,
+                "bubble": { "text": "这是一段非常非常长的气泡文字，用来测试四十个字符的长度上限是否真的能够被协议校验拦住，应该失败。", "sensitivity": "neutral", "ttl_s": 8 } }
+    },
+    {
+      "_why": "missing gate_state",
+      "protocol": "xingtu.projection", "schema_version": "0.1.0", "msg_type": "snapshot", "seq": 5,
+      "generated_at": "2026-12-21T09:30:00+08:00",
+      "body": { "projection_revision": "pr-3f9a0c1d2e4b5a67", "expression_state": "calm", "intensity": "mid",
+                "bubble": null, "stale_after_s": 120 }
+    },
+    {
+      "_why": "hidden tier must render isolated",
+      "protocol": "xingtu.projection", "schema_version": "0.1.0", "msg_type": "snapshot", "seq": 7,
+      "generated_at": "2026-12-21T09:30:00+08:00",
+      "body": { "projection_revision": "pr-3f9a0c1d2e4b5a67", "expression_state": "relaxed", "intensity": "high",
+                "gate_state": "hidden", "bubble": null, "stale_after_s": 120 }
+    },
+    {
+      "_why": "kernel id leaked as event_key",
+      "protocol": "xingtu.projection", "schema_version": "0.1.0", "msg_type": "task_event", "seq": 6,
+      "generated_at": "2026-12-21T09:32:00+08:00",
+      "body": { "event_key": "cl012", "origin": "pc", "source": "self_report",
+                "evidence_tier": "display_only", "celebration": "none" }
+    }
+  ]
+}

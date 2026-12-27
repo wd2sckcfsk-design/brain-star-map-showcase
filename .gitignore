@@ -1,0 +1,22 @@
+# Python caches and environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Local secrets and runtime artifacts (never commit)
+.env
+.env.*
+*.key
+*.pem
+*memory-db*.json
+*.log
+*.jsonl
+.review/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
