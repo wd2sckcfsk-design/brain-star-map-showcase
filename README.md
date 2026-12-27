@@ -112,6 +112,13 @@ This repository is strictly standalone, fully sanitized, and requires **Python 3
 .
 ├── README.md                              # Architecture, metrics, and failure postmortem
 ├── demo_walkthrough.py                    # Offline 5-act closed-loop walkthrough (stdlib only)
+├── web-demo/                              # Zero-backend static HTML/CSS/JS interactive sandbox
+│   ├── index.html                         # Split-pane scenario console + thin-client visualizer
+│   ├── styles.css                         # Dark engineering UI & 5-state companion animations
+│   ├── app.js                             # Pure-JS SHA-256, v0 contract mirror & 5-act engine
+│   └── .nojekyll                          # Direct GitHub Pages static serving marker
+├── tests/
+│   └── test_web_demo_static.py            # Offline asset, DOM-binding, JS<->Py contract & leak audit
 ├── docs/
 │   └── projection_protocol_v0.md          # Sanitized Projection Protocol v0 specification (Chinese)
 └── contracts/
@@ -133,9 +140,35 @@ This repository is strictly standalone, fully sanitized, and requires **Python 3
 #    -> Read-only Projection v0 export + Fail-Closed privacy verification
 python demo_walkthrough.py
 
-# 2. Run the authoritative 20-test Projection Protocol v0 contract suite:
+# 2. Run the authoritative 20-test Projection Protocol v0 contract suite
+#    plus the offline static web-demo & sanitization test suite:
 python -m unittest discover -s contracts/projection/v0 -p "test_*.py" -v
+python -m unittest discover -s tests -p "test_*.py" -v
 ```
+
+### Interactive Web Demo (Local Open & GitHub Pages)
+
+`web-demo/` is a zero-backend, zero-CDN static single-page sandbox implementing an in-browser UTF-8 SHA-256 and a 1:1 mirror of `projection_contract.py` (works offline even under `file://` where Web Crypto `crypto.subtle` is unavailable):
+
+- **Left Console**: 5-act interactive walkthrough (`Oral Self-Proof` -> `Breach Cooldown` -> `Forced Hug Lock` -> `SHA-256 Delivery` -> `Restore Normalcy`), custom adversarial/receipt input, Stage 1 + `evidence_gate.admit()` telemetry, and live 4D orthogonal relationship bars (`Trust`, `Closeness`, `Commitment`, `Conflict`).
+- **Right Visualizer**: Live sanitized `projection_protocol_v0` JSON stream (`0` floats, `0` kernel IDs, one-way `pr-*` SHA-256 revision), outbound `check_outbound` C-S5 leak-block probe, and a 5-state (`relaxed` / `calm` / `restrained` / `alert` / `isolated`) thin-client card with **`PRIVATE / PUBLIC` DOM bubble omission (C-P6)** and **disconnect/stale idle fallback (C-D1)**.
+
+```bash
+# Option A: Open web-demo/index.html directly in your default browser (no server required)
+# Windows PowerShell:
+Start-Process .\web-demo\index.html
+# macOS / Linux:
+open web-demo/index.html   # or: xdg-open web-demo/index.html
+
+# Option B: Serve over localhost with Python stdlib HTTP server
+python -m http.server 8080 -d web-demo
+# Then visit http://127.0.0.1:8080
+```
+
+**Deploying to GitHub Pages (Zero Build Step)**:
+1. Push this repository to GitHub and open **Settings -> Pages -> Build and deployment**.
+2. **Branch mode**: Select your branch with folder `/ (root)` — the interactive demo will be live at `https://<user-or-org>.github.io/<repo>/web-demo/` (`.nojekyll` disables Jekyll preprocessing).
+3. **Actions root mode (optional)**: Upload `./web-demo` via `actions/upload-pages-artifact` + `actions/deploy-pages` to serve the demo directly at the Pages root URL.
 
 ---
 
