@@ -113,10 +113,12 @@ This repository is strictly standalone, fully sanitized, and requires **Python 3
 ├── README.md                              # Architecture, metrics, and failure postmortem
 ├── demo_walkthrough.py                    # Offline 5-act closed-loop walkthrough (stdlib only)
 ├── web-demo/                              # Zero-backend static HTML/CSS/JS interactive sandbox
-│   ├── index.html                         # Hero + specular glass console + 3D star-map projection UI
-│   ├── styles.css                         # Deep-space aurora, spotlight glass & cinematic motion
+│   ├── assets/
+│   │   └── hero-bg.jpg                    # 4K (3840x2160) Atacama La Silla Milky Way (ESO/M. Zamani, CC BY 4.0)
+│   ├── index.html                         # 4K intro stage + DOF console + 3D star-map projection UI
+│   ├── styles.css                         # Optical DOF transitions, specular glass & 1.6x focus modal
 │   ├── app.js                             # Pure-JS SHA-256, v0 contract mirror & 5-act engine
-│   ├── starfield_fx.js                    # 60fps 3D neural particle sphere & gate pulse canvas FX
+│   ├── starfield_fx.js                    # 60fps winter-snow->burst intro, 3D starfield & gate pulse FX
 │   └── .nojekyll                          # Direct GitHub Pages static serving marker
 ├── tests/
 │   └── test_web_demo_static.py            # Offline asset, DOM-binding, JS<->Py contract & leak audit
@@ -163,8 +165,10 @@ open web-demo/index.html   # or: xdg-open web-demo/index.html
 
 # Option B: Serve over localhost with Python stdlib HTTP server
 python -m http.server 8080 -d web-demo
-# Then visit http://127.0.0.1:8080
+# Then visit http://127.0.0.1:8080 (append ?skipIntro=1 to jump straight to the console)
 ```
+
+> **4K Astrophotography Credit**: `web-demo/assets/hero-bg.jpg` (3840&times;2160) is adapted from *"Starry, Starry Night"* (La Silla Observatory, Atacama Desert, Chile, `potw2214a`) — **Credit: ESO/M. Zamani**, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 **Deploying to GitHub Pages (Zero Build Step)**:
 1. Push this repository to GitHub and open **Settings -> Pages -> Build and deployment**.

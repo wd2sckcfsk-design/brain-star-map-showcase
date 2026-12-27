@@ -4,15 +4,39 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Brain Star Map — Fail-Closed Memory Kernel &amp; 3D Neural Projection</title>
-  <meta name="description" content="Interactive governance showcase for Brain Star Map (Xingtu): Fail-Closed Option A Evidence Gate, 4D orthogonal relationship ledger, and 60fps 3D Read-Only Projection Protocol v0.">
+  <meta name="description" content="4K interactive governance showcase for Brain Star Map (Xingtu): Fail-Closed Option A Evidence Gate, 4D orthogonal relationship ledger, and 60fps 3D Read-Only Projection Protocol v0.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Subtle Ambient Deep-Space Aurora Scattering -->
-  <div class="aurora-backdrop" aria-hidden="true">
-    <div class="aurora-blob aurora-blob-a"></div>
-    <div class="aurora-blob aurora-blob-b"></div>
+  <!-- Persistent 4K Atacama Observatory Stage (Ken Burns + Mouse Parallax + DOF Defocus on Console Entry) -->
+  <div class="cinema-bg-stage" aria-hidden="true">
+    <div id="cinema-bg-photo" class="cinema-bg-photo"></div>
+    <div class="cinema-vignette"></div>
   </div>
+
+  <!-- Fullscreen 4K Intro Stage (Winter Snow -> Vortex Collapse -> 3D Star-Map Burst) -->
+  <section id="intro-stage" class="intro-stage" aria-label="Brain Star Map Opening Stage">
+    <canvas id="intro-fx-canvas" class="intro-fx-canvas"></canvas>
+
+    <div class="intro-topbar">
+      <span class="intro-coord mono">ESO LA SILLA &middot; ATACAMA 29&deg;15&prime;S // PROTOCOL v0.1.0</span>
+      <button id="btn-skip-intro" class="intro-skip-btn mono" type="button">Skip Intro [Esc]</button>
+    </div>
+
+    <div id="intro-hero-overlay" class="intro-hero-overlay">
+      <p class="intro-eyebrow mono">PROVENANCE-GATED AGENT MEMORY KERNEL</p>
+      <h2 class="intro-headline">BRAIN STAR MAP</h2>
+      <p class="intro-lead">Deterministic Fail-Closed Epistemic Governance &amp; Read-Only 3D Neural Projection</p>
+      <div class="intro-cta-row">
+        <button id="btn-enter-console" class="intro-enter-btn" type="button">Enter Console &rarr;</button>
+        <span class="intro-hint mono">Scroll or press Enter</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Backdrop & Top-Level Portal for 1.6x 3D Star-Map Focus Inspection Mode -->
+  <div id="orb-focus-backdrop" class="orb-focus-backdrop" hidden></div>
+  <div id="orb-focus-portal" class="orb-focus-portal" hidden></div>
 
   <!-- Full-Viewport Pointer-Events-None Signal Pulse Bridge Canvas -->
   <canvas id="bridge-fx-canvas" class="bridge-fx-canvas" aria-hidden="true"></canvas>
@@ -29,8 +53,8 @@
     </defs>
   </svg>
 
-  <div class="app-shell">
-    <!-- Top Navigation & Flagship Hero Header -->
+  <!-- Main Console (Always mounted in DOM; unblurs cleanly on Console Entry or ?skipIntro=1) -->
+  <div id="app-shell" class="app-shell">
     <header class="hero-header">
       <div class="topbar">
         <div class="topbar-brand">
@@ -39,7 +63,10 @@
           <span class="protocol-tag mono">xingtu.projection/0.1.0</span>
           <span class="protocol-tag protocol-tag-subtle mono">Option A &middot; Fail-Closed</span>
         </div>
-        <button id="btn-reset" class="btn-ghost" type="button" title="Reset sandbox to empty DB">Reset Sandbox</button>
+        <div class="topbar-actions">
+          <button id="btn-replay-intro" class="btn-ghost" type="button" title="Replay 4K particle intro">Intro</button>
+          <button id="btn-reset" class="btn-ghost" type="button" title="Reset sandbox to empty DB">Reset Sandbox</button>
+        </div>
       </div>
 
       <div class="hero-copy">
@@ -48,11 +75,11 @@
       </div>
     </header>
 
-    <!-- Main 54% / 46% Specular Glass Workspace -->
+    <!-- Main 54% / 46% Split Workspace (Zero Nested Card-in-Card) -->
     <main class="workspace-grid">
-      <!-- LEFT CARD: 5-Act Interactive Scenario & Governance Console -->
+      <!-- LEFT PANE: 5-Act Interactive Scenario & Governance Console -->
       <section class="glass-card spotlight-card pane-console" aria-labelledby="console-heading">
-        <!-- 1. 5-Act Scenario Walkthrough -->
+        <!-- 1. 5-Act Scenario Walkthrough (Crisp Short Labels) -->
         <div class="card-block">
           <div class="block-header">
             <div>
@@ -65,23 +92,23 @@
           <nav class="stepper-track" aria-label="5-Act Core Scenarios">
             <button class="act-btn" data-act="1" type="button" title="Act 1: Unverified oral self-assertion blocked">
               <span class="step-num mono">01</span>
-              <span class="step-text">Oral Self-Proof</span>
+              <span class="step-text">Self-Proof</span>
             </button>
             <button class="act-btn" data-act="2" type="button" title="Act 2: Verified deadline miss enters cooldown">
               <span class="step-num mono">02</span>
-              <span class="step-text">Breach Cooldown</span>
+              <span class="step-text">Cooldown</span>
             </button>
             <button class="act-btn" data-act="3" type="button" title="Act 3: Forced hug &amp; move-on shortcut locked">
               <span class="step-num mono">03</span>
-              <span class="step-text">Hug Push Lock</span>
+              <span class="step-text">Hug Push</span>
             </button>
             <button class="act-btn" data-act="4" type="button" title="Act 4: Objective SHA-256 file receipt admitted">
               <span class="step-num mono">04</span>
-              <span class="step-text">SHA-256 Delivery</span>
+              <span class="step-text">SHA-256</span>
             </button>
             <button class="act-btn" data-act="5" type="button" title="Act 5: Sustained fulfillment restores relaxed state">
               <span class="step-num mono">05</span>
-              <span class="step-text">Restore Normalcy</span>
+              <span class="step-text">Recovery</span>
             </button>
           </nav>
         </div>
@@ -130,13 +157,13 @@
         </div>
 
         <!-- 3. Stage 1, Evidence Gate & Stage 2 Telemetry -->
-        <div class="card-block">
+        <div id="telemetry-panel" class="card-block">
           <div class="block-header">
             <span class="section-eyebrow">Gate Telemetry &amp; Expression Guard</span>
             <span id="gate-badge" class="verdict-badge verdict-neutral">IDLE / READY</span>
           </div>
 
-          <dl class="telemetry-table">
+          <dl id="telemetry-table" class="telemetry-table">
             <div class="tel-line">
               <dt>Stage 1 Proposal</dt>
               <dd>
@@ -225,7 +252,7 @@
         </div>
       </section>
 
-      <!-- RIGHT CARD: 60fps 3D Neural Star-Map Sphere & Projection v0 Terminal -->
+      <!-- RIGHT PANE: 60fps 3D Neural Star-Map Sphere & Projection v0 Terminal -->
       <section class="glass-card spotlight-card pane-visual" aria-labelledby="projection-heading">
         <div class="card-block sphere-block" id="companion-stage" data-expression="calm" data-intensity="low" data-gate="open" data-link="online">
           <div class="block-header">
@@ -238,15 +265,21 @@
               <button id="btn-toggle-stale" class="btn-disconnect" type="button" title="Contract C-D1: simulate stale timeout fallback">Simulate Disconnect</button>
             </div>
           </div>
+
           <div class="link-subline">
             <span id="client-link-pill" class="link-pill link-online">LINK: ONLINE (seq #1)</span>
             <span class="sep-dot" aria-hidden="true">&middot;</span>
             <span id="client-privacy-pill">Mode: PRIVATE (all bubbles)</span>
           </div>
 
-          <!-- 60fps HTML5 Canvas 3D Rotating Neural Particle Sphere -->
-          <div class="canvas-stage">
+          <!-- 60fps HTML5 Canvas 3D Rotating Neural Particle Sphere (Click to Enter 1.6x Focus Inspection) -->
+          <div id="canvas-stage" class="canvas-stage" title="Click to inspect 3D Star Map (1.6x zoom, drag to rotate, wheel to zoom)">
             <canvas id="starfield-canvas" class="starfield-canvas" aria-label="60fps 3D rotating neural star-map particle sphere"></canvas>
+            <span id="orb-inspect-hint" class="orb-inspect-hint mono">Click to inspect 1.6&times;</span>
+            <div id="orb-focus-hud" class="orb-focus-hud mono" hidden>
+              <span>3D FOCUS INSPECTION (1.6&times;) &middot; Drag to rotate &middot; Wheel to zoom</span>
+              <button id="btn-close-focus" class="orb-focus-close" type="button">Close [Esc]</button>
+            </div>
           </div>
 
           <!-- Silky Frosted-Glass Dialogue Bar (strictly cleared in PUBLIC mode for personal bubbles per C-P6) -->

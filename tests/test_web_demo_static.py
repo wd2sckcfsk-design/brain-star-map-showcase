@@ -167,6 +167,7 @@ class WebDemoStaticVerificationTests(unittest.TestCase):
             "BEGIN [A-Z ]*" + "PRIVATE KEY",
         ]
         secret_re = re.compile("|".join(secret_tokens))
+        binary_image_exts = {".jpg", ".jpeg", ".webp", ".png", ".ico"}
         checked = 0
         for path in REPO_ROOT.rglob("*"):
             if not path.is_file():
@@ -175,6 +176,14 @@ class WebDemoStaticVerificationTests(unittest.TestCase):
             if ".git" in rel_parts or "__pycache__" in rel_parts:
                 continue
             self.assertNotRegex(path.name, r"memory[-_]db.*\.json", f"Live DB file forbidden: {path}")
+            if path.suffix.lower() in binary_image_exts:
+                head = path.read_bytes()[:16]
+                self.assertTrue(
+                    head.startswith((b"\xff\xd8\xff", b"\x89PNG\r\n\x1a\n", b"RIFF", b"\x00\x00\x01\x00")),
+                    f"Invalid binary image magic header in {path}",
+                )
+                checked += 1
+                continue
             text = path.read_text(encoding="utf-8")
             self.assertIsNone(forbidden_path_re.search(text), f"Host path leaked in {path}")
             self.assertIsNone(secret_re.search(text), f"Secret pattern leaked in {path}")
