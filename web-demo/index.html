@@ -3,276 +3,257 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Brain Star Map — Fail-Closed Kernel &amp; Projection v0</title>
-  <meta name="description" content="Interactive developer sandbox for Brain Star Map (Xingtu): Fail-Closed Evidence Gate, 4D orthogonal relationship ledger, and Read-Only Projection Protocol v0.">
+  <title>Brain Star Map — Fail-Closed Memory Kernel &amp; 3D Neural Projection</title>
+  <meta name="description" content="Interactive governance showcase for Brain Star Map (Xingtu): Fail-Closed Option A Evidence Gate, 4D orthogonal relationship ledger, and 60fps 3D Read-Only Projection Protocol v0.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Minimal Single-Row Header: Title + Protocol Version + Reset -->
-  <header class="topbar">
-    <div class="topbar-left">
-      <span class="brand-mark" aria-hidden="true"></span>
-      <h1 class="brand-title">Brain Star Map</h1>
-      <span class="protocol-badge mono">xingtu.projection/0.1.0</span>
-    </div>
-    <button id="btn-reset" class="btn-ghost" type="button" title="Reset sandbox to empty DB">Reset</button>
-  </header>
+  <!-- Subtle Ambient Deep-Space Aurora Scattering -->
+  <div class="aurora-backdrop" aria-hidden="true">
+    <div class="aurora-blob aurora-blob-a"></div>
+    <div class="aurora-blob aurora-blob-b"></div>
+  </div>
 
-  <!-- Clean 55% / 45% Split Workspace (Zero Nested Card-in-Card) -->
-  <main class="split-layout">
-    <!-- LEFT 55%: Interactive Scenario Console -->
-    <section class="pane pane-console" aria-labelledby="console-heading">
-      <!-- Section 1: 5-Act Horizontal Stepper -->
-      <div class="pane-section">
-        <div class="section-head">
-          <div>
-            <h2 id="console-heading" class="section-heading">Scenario Walkthrough</h2>
-            <p id="act-progress-label" class="section-subtitle">Initial Empty DB</p>
-          </div>
-          <button id="btn-next-act" class="btn-action" type="button">Next Act &rarr;</button>
+  <!-- Full-Viewport Pointer-Events-None Signal Pulse Bridge Canvas -->
+  <canvas id="bridge-fx-canvas" class="bridge-fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Inert hidden SVG hooks so untouched app.js attribute updates succeed cleanly -->
+  <svg class="compat-svg-hooks" width="0" height="0" aria-hidden="true" focusable="false">
+    <title id="avatar-state-title">Companion expression state: calm</title>
+    <defs>
+      <line id="svg-brow-l" x1="0" y1="0" x2="0" y2="0" />
+      <line id="svg-brow-r" x1="0" y1="0" x2="0" y2="0" />
+      <ellipse id="svg-eye-l" cx="0" cy="0" rx="1" ry="1" />
+      <ellipse id="svg-eye-r" cx="0" cy="0" rx="1" ry="1" />
+      <path id="svg-mouth" d="M0 0" />
+    </defs>
+  </svg>
+
+  <div class="app-shell">
+    <!-- Top Navigation & Flagship Hero Header -->
+    <header class="hero-header">
+      <div class="topbar">
+        <div class="topbar-brand">
+          <span class="brand-orb" aria-hidden="true"></span>
+          <span class="brand-name">Brain Star Map</span>
+          <span class="protocol-tag mono">xingtu.projection/0.1.0</span>
+          <span class="protocol-tag protocol-tag-subtle mono">Option A &middot; Fail-Closed</span>
         </div>
-
-        <nav class="stepper-bar" aria-label="5-Act Core Scenarios">
-          <button class="act-btn" data-act="1" type="button" title="Act 1: Unverified oral self-assertion blocked">
-            <span class="step-idx mono">01</span>
-            <span class="step-label">Oral Self-Proof</span>
-          </button>
-          <button class="act-btn" data-act="2" type="button" title="Act 2: Verified deadline miss enters cooldown">
-            <span class="step-idx mono">02</span>
-            <span class="step-label">Breach Cooldown</span>
-          </button>
-          <button class="act-btn" data-act="3" type="button" title="Act 3: Forced hug &amp; move-on shortcut locked">
-            <span class="step-idx mono">03</span>
-            <span class="step-label">Hug Push Lock</span>
-          </button>
-          <button class="act-btn" data-act="4" type="button" title="Act 4: Objective SHA-256 file receipt admitted">
-            <span class="step-idx mono">04</span>
-            <span class="step-label">SHA-256 Delivery</span>
-          </button>
-          <button class="act-btn" data-act="5" type="button" title="Act 5: Sustained fulfillment restores relaxed state">
-            <span class="step-idx mono">05</span>
-            <span class="step-label">Restore Normalcy</span>
-          </button>
-        </nav>
+        <button id="btn-reset" class="btn-ghost" type="button" title="Reset sandbox to empty DB">Reset Sandbox</button>
       </div>
 
-      <!-- Section 2: Custom Adversarial / Receipt Input -->
-      <div class="pane-section">
-        <div class="section-head">
-          <span class="section-label">Custom Input Probe</span>
-        </div>
-
-        <form id="custom-probe-form" class="probe-form" autocomplete="off">
-          <div class="channel-bar" role="radiogroup" aria-label="Input Provenance Channel">
-            <label class="channel-option">
-              <input type="radio" name="probe_channel" value="self_report" checked>
-              <span>Oral <code class="mono">self_report</code></span>
-            </label>
-            <label class="channel-option">
-              <input type="radio" name="probe_channel" value="forged_inline">
-              <span>Forged Inline JSON</span>
-            </label>
-            <label class="channel-option">
-              <input type="radio" name="probe_channel" value="observed_file">
-              <span>SHA-256 <code class="mono">/observe</code></span>
-            </label>
-            <label class="channel-option">
-              <input type="radio" name="probe_channel" value="severe_breach">
-              <span>Severe Breach</span>
-            </label>
-          </div>
-
-          <div class="input-bar">
-            <input
-              id="probe-input"
-              class="probe-field"
-              type="text"
-              maxlength="160"
-              placeholder="Enter utterance or payload (e.g. 'Didn't I finish that days ago? ep079')..."
-              aria-label="Custom test utterance or deliverable content"
-            >
-            <button class="btn-submit" type="submit">Evaluate</button>
-          </div>
-
-          <div class="preset-row">
-            <button class="chip-btn" type="button" data-preset="colloquial_self_proof">Colloquial self-proof</button>
-            <button class="chip-btn" type="button" data-preset="fake_evt_id">Fake evt-chat-022</button>
-            <button class="chip-btn" type="button" data-preset="dup_sha256">Replay duplicate SHA-256</button>
-            <button class="chip-btn chip-btn-alert" type="button" data-preset="outbound_leak">Inject outbound leak (C-S5)</button>
-          </div>
-        </form>
+      <div class="hero-copy">
+        <h1 class="hero-title">Provenance-Gated Memory &amp; Read-Only Neural Projection</h1>
+        <p class="hero-subtitle">Untrusted LLM proposals pass a deterministic Fail-Closed evidence gate before mutating 4D relational axes or streaming discrete states downstream.</p>
       </div>
+    </header>
 
-      <!-- Section 3: Stage 1 & Fail-Closed Evidence Gate Telemetry -->
-      <div class="pane-section">
-        <div class="section-head">
-          <span class="section-label">Kernel Verdict &amp; Expression Guard</span>
-          <span id="gate-badge" class="verdict-badge verdict-neutral">IDLE / READY</span>
+    <!-- Main 54% / 46% Specular Glass Workspace -->
+    <main class="workspace-grid">
+      <!-- LEFT CARD: 5-Act Interactive Scenario & Governance Console -->
+      <section class="glass-card spotlight-card pane-console" aria-labelledby="console-heading">
+        <!-- 1. 5-Act Scenario Walkthrough -->
+        <div class="card-block">
+          <div class="block-header">
+            <div>
+              <h2 id="console-heading" class="block-title">5-Act Governance Walkthrough</h2>
+              <p id="act-progress-label" class="block-subtitle">Initial Empty DB</p>
+            </div>
+            <button id="btn-next-act" class="btn-primary" type="button">Next Act &rarr;</button>
+          </div>
+
+          <nav class="stepper-track" aria-label="5-Act Core Scenarios">
+            <button class="act-btn" data-act="1" type="button" title="Act 1: Unverified oral self-assertion blocked">
+              <span class="step-num mono">01</span>
+              <span class="step-text">Oral Self-Proof</span>
+            </button>
+            <button class="act-btn" data-act="2" type="button" title="Act 2: Verified deadline miss enters cooldown">
+              <span class="step-num mono">02</span>
+              <span class="step-text">Breach Cooldown</span>
+            </button>
+            <button class="act-btn" data-act="3" type="button" title="Act 3: Forced hug &amp; move-on shortcut locked">
+              <span class="step-num mono">03</span>
+              <span class="step-text">Hug Push Lock</span>
+            </button>
+            <button class="act-btn" data-act="4" type="button" title="Act 4: Objective SHA-256 file receipt admitted">
+              <span class="step-num mono">04</span>
+              <span class="step-text">SHA-256 Delivery</span>
+            </button>
+            <button class="act-btn" data-act="5" type="button" title="Act 5: Sustained fulfillment restores relaxed state">
+              <span class="step-num mono">05</span>
+              <span class="step-text">Restore Normalcy</span>
+            </button>
+          </nav>
         </div>
 
-        <dl class="telemetry-list">
-          <div class="tel-row">
-            <dt>Stage 1 Proposal</dt>
-            <dd>
-              <div id="tel-stage1" class="tel-primary mono">strategy=reply_only | claims_unverified=false</div>
-              <div id="tel-input-echo" class="tel-secondary">Waiting for scenario or custom input...</div>
-            </dd>
-          </div>
-          <div class="tel-row">
-            <dt>Evidence Gate</dt>
-            <dd>
-              <div id="tel-gate-reason" class="tel-primary mono">reason=baseline_init | tier=none</div>
-              <div id="tel-db-mutation" class="tel-secondary">DB Mutation: 0 bytes (clean sandbox)</div>
-            </dd>
-          </div>
-          <div class="tel-row">
-            <dt>Stage 2 Guard</dt>
-            <dd>
-              <div id="tel-stage2" class="tel-primary mono">violations=[] | playful_lock=unlocked (0.20)</div>
-              <div id="tel-stage2-draft" class="tel-secondary">AST zero-DB-write boundary active &middot; Dignity Floor: <span class="mono">isolate_not_humiliate</span></div>
-            </dd>
-          </div>
-        </dl>
-      </div>
+        <!-- 2. Custom Adversarial / Receipt Probe -->
+        <div class="card-block">
+          <form id="custom-probe-form" class="probe-form" autocomplete="off">
+            <div class="channel-row" role="radiogroup" aria-label="Input Provenance Channel">
+              <label class="channel-item">
+                <input type="radio" name="probe_channel" value="self_report" checked>
+                <span>Oral <code class="mono">self_report</code></span>
+              </label>
+              <label class="channel-item">
+                <input type="radio" name="probe_channel" value="forged_inline">
+                <span>Forged Inline JSON</span>
+              </label>
+              <label class="channel-item">
+                <input type="radio" name="probe_channel" value="observed_file">
+                <span>SHA-256 <code class="mono">/observe</code></span>
+              </label>
+              <label class="channel-item">
+                <input type="radio" name="probe_channel" value="severe_breach">
+                <span>Severe Breach</span>
+              </label>
+            </div>
 
-      <!-- Section 4: 4D Orthogonal Relationship Axes -->
-      <div class="pane-section pane-section-last">
-        <div class="section-head">
-          <span class="section-label">4D Orthogonal Ledger</span>
-          <span class="meta-note mono">Internal Only &middot; Never Projected</span>
+            <div class="probe-bar">
+              <input
+                id="probe-input"
+                class="probe-input"
+                type="text"
+                maxlength="160"
+                placeholder="Test custom utterance or file payload (e.g. 'Didn't I turn that in days ago? ep079')..."
+                aria-label="Custom test utterance or deliverable content"
+              >
+              <button class="btn-submit" type="submit">Evaluate</button>
+            </div>
+
+            <div class="preset-strip">
+              <button class="chip-btn" type="button" data-preset="colloquial_self_proof">Colloquial self-proof</button>
+              <button class="chip-btn" type="button" data-preset="fake_evt_id">Fake evt-chat-022</button>
+              <button class="chip-btn" type="button" data-preset="dup_sha256">Replay duplicate SHA-256</button>
+              <button class="chip-btn chip-btn-danger" type="button" data-preset="outbound_leak">Inject outbound leak (C-S5)</button>
+            </div>
+          </form>
         </div>
 
-        <div class="axes-stack" id="axes-container">
-          <div class="axis-item">
-            <div class="axis-info">
-              <span class="axis-title">Trust</span>
-              <span class="axis-hint">Verified receipts, daily-capped</span>
-            </div>
-            <div class="axis-bar-track" aria-label="Trust score bar">
-              <span class="axis-midline"></span>
-              <div id="bar-trust" class="axis-fill"></div>
-            </div>
-            <span id="val-trust" class="axis-num mono">0</span>
+        <!-- 3. Stage 1, Evidence Gate & Stage 2 Telemetry -->
+        <div class="card-block">
+          <div class="block-header">
+            <span class="section-eyebrow">Gate Telemetry &amp; Expression Guard</span>
+            <span id="gate-badge" class="verdict-badge verdict-neutral">IDLE / READY</span>
           </div>
 
-          <div class="axis-item">
-            <div class="axis-info">
-              <span class="axis-title">Closeness</span>
-              <span class="axis-hint">Warmth, yields to cooldown</span>
+          <dl class="telemetry-table">
+            <div class="tel-line">
+              <dt>Stage 1 Proposal</dt>
+              <dd>
+                <div id="tel-stage1" class="tel-code mono">strategy=reply_only | claims_unverified=false</div>
+                <div id="tel-input-echo" class="tel-note">Waiting for scenario or custom input...</div>
+              </dd>
             </div>
-            <div class="axis-bar-track" aria-label="Closeness score bar">
-              <span class="axis-midline"></span>
-              <div id="bar-closeness" class="axis-fill"></div>
+            <div class="tel-line">
+              <dt>Evidence Gate</dt>
+              <dd>
+                <div id="tel-gate-reason" class="tel-code mono">reason=baseline_init | tier=none</div>
+                <div id="tel-db-mutation" class="tel-note">DB Mutation: 0 bytes (clean sandbox)</div>
+              </dd>
             </div>
-            <span id="val-closeness" class="axis-num mono">0</span>
-          </div>
-
-          <div class="axis-item">
-            <div class="axis-info">
-              <span class="axis-title">Commitment</span>
-              <span class="axis-hint">Exact promise_id fulfillment</span>
+            <div class="tel-line">
+              <dt>Stage 2 Guard</dt>
+              <dd>
+                <div id="tel-stage2" class="tel-code mono">violations=[] | playful_lock=unlocked (0.20)</div>
+                <div id="tel-stage2-draft" class="tel-note">AST zero-DB-write boundary active &middot; Dignity Floor: <span class="mono">isolate_not_humiliate</span></div>
+              </dd>
             </div>
-            <div class="axis-bar-track" aria-label="Commitment score bar">
-              <span class="axis-midline"></span>
-              <div id="bar-commitment" class="axis-fill"></div>
-            </div>
-            <span id="val-commitment" class="axis-num mono">0</span>
-          </div>
-
-          <div class="axis-item">
-            <div class="axis-info">
-              <span class="axis-title">Conflict <span class="axis-ortho mono">&perp; Trust</span></span>
-              <span class="axis-hint">Uncapped friction, triggers cooling</span>
-            </div>
-            <div class="axis-bar-track" aria-label="Conflict score bar">
-              <div id="bar-conflict" class="axis-fill axis-fill-conflict"></div>
-            </div>
-            <span id="val-conflict" class="axis-num mono">0</span>
-          </div>
+          </dl>
         </div>
 
-        <div class="internal-meta mono">
-          <span>library_revision <strong id="internal-lib-rev">9a7e4c10b3f821d6</strong></span>
-          <span>trust_status <strong id="internal-trust-status">normal</strong></span>
-          <span>canary <strong>SYNTHETIC-CANARY-9X</strong></span>
-        </div>
-      </div>
-    </section>
+        <!-- 4. 4D Orthogonal Relationship Axes -->
+        <div class="card-block card-block-last">
+          <div class="block-header">
+            <span class="section-eyebrow">4D Orthogonal Relationship Axes</span>
+            <span class="private-seal mono">Kernel-Internal &middot; Never Projected</span>
+          </div>
 
-    <!-- RIGHT 45%: Real-Time Read-Only Projection Terminal -->
-    <section class="pane pane-projection" aria-labelledby="projection-heading">
-      <!-- Section 1: Thin-Client Controls & Constellation Orb Visualizer -->
-      <div class="pane-section">
-        <div class="section-head">
-          <h2 id="projection-heading" class="section-heading">Read-Only Projection</h2>
-          <div class="terminal-controls">
-            <div class="mode-switch" role="group" aria-label="Display Privacy Mode">
-              <button id="btn-mode-private" class="seg-btn active" type="button" title="Show neutral and personal bubbles">Private</button>
-              <button id="btn-mode-public" class="seg-btn" type="button" title="Contract C-P6: omit personal bubbles from DOM">Public</button>
+          <div class="axes-grid" id="axes-container">
+            <div class="axis-row">
+              <div class="axis-label">
+                <span class="axis-name">Trust</span>
+                <span class="axis-desc">Verified receipts, daily-capped</span>
+              </div>
+              <div class="axis-track" aria-label="Trust score bar">
+                <span class="axis-zero"></span>
+                <div id="bar-trust" class="axis-fill fill-trust"></div>
+              </div>
+              <span id="val-trust" class="axis-val mono">0</span>
             </div>
-            <button id="btn-toggle-stale" class="btn-subtle" type="button" title="Contract C-D1: simulate stale timeout fallback">Simulate Disconnect</button>
-          </div>
-        </div>
-        <div class="status-subline">
-          <span id="client-link-pill" class="link-pill link-online">LINK: ONLINE (seq #1)</span>
-          <span class="dot-sep" aria-hidden="true">&middot;</span>
-          <span id="client-privacy-pill">Mode: PRIVATE (all bubbles)</span>
-        </div>
 
-        <!-- Abstract Constellation Ring / Star-Map Core Stage -->
-        <div class="orb-stage" id="companion-stage" data-expression="calm" data-intensity="low" data-gate="open" data-link="online">
-          <div class="orb-visual" aria-label="5-state constellation core visualizer">
-            <svg class="orb-svg" viewBox="0 0 200 200" role="img" aria-labelledby="avatar-state-title">
-              <title id="avatar-state-title">Companion expression state: calm</title>
-              <defs>
-                <radialGradient id="orbAura" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="var(--orb-tone)" stop-opacity="0.24" />
-                  <stop offset="58%" stop-color="var(--orb-tone)" stop-opacity="0.06" />
-                  <stop offset="100%" stop-color="var(--orb-tone)" stop-opacity="0" />
-                </radialGradient>
-                <!-- Inert compatibility nodes kept inside defs so untouched app.js attribute updates succeed cleanly -->
-                <line id="svg-brow-l" x1="0" y1="0" x2="0" y2="0" />
-                <line id="svg-brow-r" x1="0" y1="0" x2="0" y2="0" />
-                <ellipse id="svg-eye-l" cx="0" cy="0" rx="1" ry="1" />
-                <ellipse id="svg-eye-r" cx="0" cy="0" rx="1" ry="1" />
-                <path id="svg-mouth" d="M0 0" />
-              </defs>
+            <div class="axis-row">
+              <div class="axis-label">
+                <span class="axis-name">Closeness</span>
+                <span class="axis-desc">Warmth, yields to cooldown</span>
+              </div>
+              <div class="axis-track" aria-label="Closeness score bar">
+                <span class="axis-zero"></span>
+                <div id="bar-closeness" class="axis-fill fill-closeness"></div>
+              </div>
+              <span id="val-closeness" class="axis-val mono">0</span>
+            </div>
 
-              <!-- Soft radial ambient field -->
-              <circle class="orb-field" cx="100" cy="100" r="88" fill="url(#orbAura)" />
+            <div class="axis-row">
+              <div class="axis-label">
+                <span class="axis-name">Commitment</span>
+                <span class="axis-desc">Exact promise_id fulfillment</span>
+              </div>
+              <div class="axis-track" aria-label="Commitment score bar">
+                <span class="axis-zero"></span>
+                <div id="bar-commitment" class="axis-fill fill-commitment"></div>
+              </div>
+              <span id="val-commitment" class="axis-val mono">0</span>
+            </div>
 
-              <!-- Outer precision meridian ring -->
-              <g class="orb-ring-outer">
-                <circle cx="100" cy="100" r="72" fill="none" stroke="var(--orb-tone)" stroke-opacity="0.18" stroke-width="1" />
-                <circle cx="100" cy="100" r="72" fill="none" stroke="var(--orb-tone)" stroke-opacity="0.42" stroke-width="1" stroke-dasharray="2 14" />
-                <circle cx="100" cy="28" r="2" fill="var(--orb-tone)" fill-opacity="0.7" />
-                <circle cx="172" cy="100" r="1.6" fill="var(--orb-tone)" fill-opacity="0.45" />
-                <circle cx="28" cy="100" r="1.6" fill="var(--orb-tone)" fill-opacity="0.45" />
-              </g>
-
-              <!-- Tilted elliptical constellation orbit -->
-              <g class="orb-ring-elliptic">
-                <ellipse cx="100" cy="100" rx="56" ry="34" transform="rotate(-24 100 100)" fill="none" stroke="var(--orb-tone)" stroke-opacity="0.34" stroke-width="1" />
-                <ellipse cx="100" cy="100" rx="56" ry="34" transform="rotate(36 100 100)" fill="none" stroke="var(--orb-tone)" stroke-opacity="0.2" stroke-width="1" stroke-dasharray="4 6" />
-              </g>
-
-              <!-- Alert geometric reticle (subtle diamond, revealed in alert state) -->
-              <polygon class="orb-reticle" points="100,48 152,100 100,152 48,100" fill="none" stroke="var(--orb-tone)" stroke-width="1" stroke-opacity="0" />
-
-              <!-- Inner harmonic core ring & nucleus -->
-              <g class="orb-core-group">
-                <circle class="orb-ring-inner" cx="100" cy="100" r="34" fill="none" stroke="var(--orb-tone)" stroke-opacity="0.55" stroke-width="1.2" />
-                <circle class="orb-nucleus-halo" cx="100" cy="100" r="16" fill="var(--orb-tone)" fill-opacity="0.14" />
-                <circle class="orb-nucleus" cx="100" cy="100" r="5.5" fill="var(--orb-tone)" />
-              </g>
-            </svg>
+            <div class="axis-row">
+              <div class="axis-label">
+                <span class="axis-name">Conflict <span class="ortho-badge mono">&perp; Trust</span></span>
+                <span class="axis-desc">Uncapped friction, triggers cooling</span>
+              </div>
+              <div class="axis-track" aria-label="Conflict score bar">
+                <div id="bar-conflict" class="axis-fill fill-conflict"></div>
+              </div>
+              <span id="val-conflict" class="axis-val mono">0</span>
+            </div>
           </div>
 
-          <!-- Frosted-Glass Dialogue Bar Mount (strictly cleared in PUBLIC mode for personal bubbles per C-P6) -->
+          <div class="ledger-footer mono">
+            <span>library_revision <strong id="internal-lib-rev">9a7e4c10b3f821d6</strong></span>
+            <span>trust_status <strong id="internal-trust-status">normal</strong></span>
+            <span>canary <strong>SYNTHETIC-CANARY-9X</strong></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT CARD: 60fps 3D Neural Star-Map Sphere & Projection v0 Terminal -->
+      <section class="glass-card spotlight-card pane-visual" aria-labelledby="projection-heading">
+        <div class="card-block sphere-block" id="companion-stage" data-expression="calm" data-intensity="low" data-gate="open" data-link="online">
+          <div class="block-header">
+            <h2 id="projection-heading" class="block-title">3D Star-Map Read-Only Projection</h2>
+            <div class="client-toolbar">
+              <div class="seg-control" role="group" aria-label="Display Privacy Mode">
+                <button id="btn-mode-private" class="seg-btn active" type="button" title="Show neutral and personal bubbles">Private</button>
+                <button id="btn-mode-public" class="seg-btn" type="button" title="Contract C-P6: omit personal bubbles from DOM">Public</button>
+              </div>
+              <button id="btn-toggle-stale" class="btn-disconnect" type="button" title="Contract C-D1: simulate stale timeout fallback">Simulate Disconnect</button>
+            </div>
+          </div>
+          <div class="link-subline">
+            <span id="client-link-pill" class="link-pill link-online">LINK: ONLINE (seq #1)</span>
+            <span class="sep-dot" aria-hidden="true">&middot;</span>
+            <span id="client-privacy-pill">Mode: PRIVATE (all bubbles)</span>
+          </div>
+
+          <!-- 60fps HTML5 Canvas 3D Rotating Neural Particle Sphere -->
+          <div class="canvas-stage">
+            <canvas id="starfield-canvas" class="starfield-canvas" aria-label="60fps 3D rotating neural star-map particle sphere"></canvas>
+          </div>
+
+          <!-- Silky Frosted-Glass Dialogue Bar (strictly cleared in PUBLIC mode for personal bubbles per C-P6) -->
           <div id="bubble-mount" class="bubble-mount" aria-live="polite"></div>
 
-          <!-- Minimal Discrete State Matrix -->
-          <div class="orb-state-bar">
+          <!-- 5-State Discrete Expression Matrix -->
+          <div class="state-matrix">
             <div class="state-pills" id="expression-pills" aria-label="Discrete expression states">
               <span class="state-pill" data-state="relaxed">relaxed</span>
               <span class="state-pill active" data-state="calm">calm</span>
@@ -280,70 +261,84 @@
               <span class="state-pill" data-state="alert">alert</span>
               <span class="state-pill" data-state="isolated">isolated</span>
             </div>
-            <div class="projection-meta mono">
+
+            <div class="state-telemetry mono">
               <span>gate <strong id="pill-gate-state">open</strong></span>
               <span>intensity <strong id="pill-intensity">low</strong></span>
-              <span>rev <strong id="pill-proj-rev">pr-0000000000000000</strong></span>
+              <span>rev <strong id="pill-proj-rev" class="rev-highlight">pr-0000000000000000</strong></span>
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- Section 2: Fail-Closed Outbound Contract Invariants -->
-      <div class="pane-section">
-        <div class="section-head">
-          <span class="section-label">Outbound Contract Check</span>
-          <span id="contract-audit-badge" class="verdict-badge verdict-pass">check_outbound: PASS</span>
+        <!-- Outbound Contract Invariants Strip -->
+        <div class="card-block">
+          <div class="block-header">
+            <span class="section-eyebrow">Fail-Closed Outbound Audit</span>
+            <span id="contract-audit-badge" class="verdict-badge verdict-pass">check_outbound: PASS</span>
+          </div>
+
+          <div class="audit-strip">
+            <div id="audit-floats" class="audit-pill pass">
+              <span class="status-dot"></span>
+              <span class="mono">C-S3</span>
+              <span>0 Floats</span>
+            </div>
+            <div id="audit-ids" class="audit-pill pass">
+              <span class="status-dot"></span>
+              <span class="mono">C-P1/2</span>
+              <span>0 IDs / Scores</span>
+            </div>
+            <div id="audit-canary" class="audit-pill pass">
+              <span class="status-dot"></span>
+              <span class="mono">C-P3/4</span>
+              <span>0 Canary Leak</span>
+            </div>
+            <div id="audit-hash" class="audit-pill pass">
+              <span class="status-dot"></span>
+              <span class="mono">C-C3</span>
+              <span>One-Way Hash</span>
+            </div>
+          </div>
+
+          <div id="contract-error-banner" class="error-banner mono" hidden></div>
         </div>
 
-        <div class="invariant-row">
-          <div id="audit-floats" class="audit-pill pass">
-            <span class="inv-dot"></span>
-            <span class="mono">C-S3</span>
-            <span>0 Floats</span>
-          </div>
-          <div id="audit-ids" class="audit-pill pass">
-            <span class="inv-dot"></span>
-            <span class="mono">C-P1/2</span>
-            <span>0 IDs / Scores</span>
-          </div>
-          <div id="audit-canary" class="audit-pill pass">
-            <span class="inv-dot"></span>
-            <span class="mono">C-P3/4</span>
-            <span>0 Canary Leak</span>
-          </div>
-          <div id="audit-hash" class="audit-pill pass">
-            <span class="inv-dot"></span>
-            <span class="mono">C-C3</span>
-            <span>One-Way Hash</span>
+        <!-- Collapsible Raw JSON & Downlink Wire Drawer -->
+        <div class="card-block card-block-last drawer-block">
+          <button id="btn-json-drawer" class="drawer-trigger" type="button" aria-expanded="false" aria-controls="json-drawer-shell">
+            <span class="drawer-trigger-left">
+              <span class="section-eyebrow">Projection v0 Wire Inspector</span>
+              <span class="drawer-hint mono">Snapshot JSON &amp; Downlink Log (<span id="wire-count">2</span>)</span>
+            </span>
+            <span class="drawer-chevron" aria-hidden="true">&#9662;</span>
+          </button>
+
+          <div id="json-drawer-shell" class="drawer-shell">
+            <div class="drawer-inner">
+              <div class="drawer-toolbar">
+                <div class="stream-tabs" role="tablist" aria-label="Projection Wire Views">
+                  <button id="tab-snapshot" class="tab-btn active" role="tab" aria-selected="true" type="button">Snapshot JSON</button>
+                  <button id="tab-log" class="tab-btn" role="tab" aria-selected="false" type="button">Downlink Wire Log</button>
+                </div>
+                <span class="private-seal mono">additionalProperties: false</span>
+              </div>
+
+              <div id="pane-snapshot" class="stream-pane">
+                <pre id="json-viewer" class="json-code mono" aria-label="Sanitized projection_protocol_v0 JSON"></pre>
+                <div id="hash-preimage-note" class="hash-note mono"></div>
+              </div>
+
+              <div id="pane-log" class="stream-pane" hidden>
+                <div id="wire-log-list" class="wire-log-list mono"></div>
+              </div>
+            </div>
           </div>
         </div>
-
-        <div id="contract-error-banner" class="error-banner mono" hidden></div>
-      </div>
-
-      <!-- Section 3: Sanitized Projection JSON Stream -->
-      <div class="pane-section pane-section-last stream-section">
-        <div class="section-head">
-          <div class="stream-tabs" role="tablist" aria-label="Projection Wire Views">
-            <button id="tab-snapshot" class="tab-btn active" role="tab" aria-selected="true" type="button">Snapshot JSON</button>
-            <button id="tab-log" class="tab-btn" role="tab" aria-selected="false" type="button">Wire Log (<span id="wire-count">2</span>)</button>
-          </div>
-          <span class="meta-note mono">additionalProperties: false</span>
-        </div>
-
-        <div id="pane-snapshot" class="stream-pane">
-          <pre id="json-viewer" class="json-code mono" aria-label="Sanitized projection_protocol_v0 JSON"></pre>
-          <div id="hash-preimage-note" class="hash-note mono"></div>
-        </div>
-
-        <div id="pane-log" class="stream-pane" hidden>
-          <div id="wire-log-list" class="wire-log-list mono"></div>
-        </div>
-      </div>
-    </section>
-  </main>
+      </section>
+    </main>
+  </div>
 
   <script defer src="app.js"></script>
+  <script defer src="starfield_fx.js"></script>
 </body>
 </html>

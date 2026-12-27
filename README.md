@@ -113,9 +113,10 @@ This repository is strictly standalone, fully sanitized, and requires **Python 3
 ├── README.md                              # Architecture, metrics, and failure postmortem
 ├── demo_walkthrough.py                    # Offline 5-act closed-loop walkthrough (stdlib only)
 ├── web-demo/                              # Zero-backend static HTML/CSS/JS interactive sandbox
-│   ├── index.html                         # Split-pane scenario console + thin-client visualizer
-│   ├── styles.css                         # Dark engineering UI & 5-state companion animations
+│   ├── index.html                         # Hero + specular glass console + 3D star-map projection UI
+│   ├── styles.css                         # Deep-space aurora, spotlight glass & cinematic motion
 │   ├── app.js                             # Pure-JS SHA-256, v0 contract mirror & 5-act engine
+│   ├── starfield_fx.js                    # 60fps 3D neural particle sphere & gate pulse canvas FX
 │   └── .nojekyll                          # Direct GitHub Pages static serving marker
 ├── tests/
 │   └── test_web_demo_static.py            # Offline asset, DOM-binding, JS<->Py contract & leak audit
