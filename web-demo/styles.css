@@ -281,6 +281,17 @@ body.is-console-active .intro-stage {
   color: rgba(203, 213, 225, 0.62);
 }
 
+.intro-credit {
+  position: absolute;
+  right: 36px;
+  bottom: 16px;
+  z-index: 2;
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  color: rgba(203, 213, 225, 0.56);
+  pointer-events: none;
+}
+
 /* -------------------------------------------------------------------------
    3. Main Console Shell & Staggered DOF Emergence (380ms)
    ------------------------------------------------------------------------- */

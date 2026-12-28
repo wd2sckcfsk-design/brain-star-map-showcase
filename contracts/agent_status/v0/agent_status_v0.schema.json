@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "xingtu.agent_status/0.1.0",
+  "title": "Xingtu self-reported agent status protocol v0 (display_only)",
+  "description": "Unverified runtime status envelopes for neutral companion roles (executor, auditor). Separate from kernel-backed xingtu.projection/0.1.0: evidence_tier is locked to display_only, and graph topology fields, floats, raw timestamps, and private task titles are forbidden.",
+  "type": "object",
+  "required": ["protocol", "schema_version", "seq", "generated_at", "body"],
+  "additionalProperties": false,
+  "properties": {
+    "protocol": { "const": "xingtu.agent_status" },
+    "schema_version": { "type": "string", "pattern": "^0\\.[0-9]+\\.[0-9]+$" },
+    "seq": { "type": "integer", "minimum": 0 },
+    "generated_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?(Z|[+-][0-9]{2}:[0-9]{2})$"
+    },
+    "body": { "$ref": "#/$defs/status_body" }
+  },
+  "$defs": {
+    "status_body": {
+      "type": "object",
+      "required": ["agent", "state", "evidence_tier"],
+      "additionalProperties": false,
+      "properties": {
+        "agent": {
+          "description": "Neutral companion role identifier only.",
+          "enum": ["executor", "auditor"]
+        },
+        "state": {
+          "enum": ["idle", "working", "done", "fail"]
+        },
+        "evidence_tier": {
+          "description": "Locked to display_only. Self-reported status can never be elevated.",
+          "const": "display_only"
+        },
+        "label": {
+          "description": "Optional generic whitelisted label; never a private task title or path.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24,
+          "enum": [
+            "Idle",
+            "Working on task",
+            "Submitted code",
+            "Delivered file",
+            "Verification passed",
+            "Verification failed",
+            "Completed a task",
+            "完成一项任务",
+            "提交了代码",
+            "交付了文件",
+            "校验通过",
+            "校验失败",
+            "正在执行任务"
+          ]
+        },
+        "recent": {
+          "description": "Optional coarse history of discrete states with bucketed age only.",
+          "type": "array",
+          "maxItems": 16,
+          "items": { "$ref": "#/$defs/recent_item" }
+        }
+      }
+    },
+    "recent_item": {
+      "type": "object",
+      "required": ["state", "age_bucket"],
+      "additionalProperties": false,
+      "properties": {
+        "state": { "enum": ["idle", "working", "done", "fail"] },
+        "age_bucket": { "enum": ["lt_1h", "lt_1d", "older"] }
+      }
+    }
+  }
+}

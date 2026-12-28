@@ -1,0 +1,157 @@
+{
+  "valid": [
+    {
+      "protocol": "xingtu.agent_status",
+      "schema_version": "0.1.0",
+      "seq": 1,
+      "generated_at": "2026-12-28T10:00:00+08:00",
+      "body": {
+        "agent": "executor",
+        "state": "working",
+        "evidence_tier": "display_only",
+        "label": "Working on task",
+        "recent": [
+          { "state": "done", "age_bucket": "lt_1h" },
+          { "state": "idle", "age_bucket": "lt_1d" }
+        ]
+      }
+    },
+    {
+      "protocol": "xingtu.agent_status",
+      "schema_version": "0.1.0",
+      "seq": 2,
+      "generated_at": "2026-12-28T10:05:00+08:00",
+      "body": {
+        "agent": "auditor",
+        "state": "done",
+        "evidence_tier": "display_only",
+        "label": "Verification passed",
+        "recent": [
+          { "state": "working", "age_bucket": "lt_1h" }
+        ]
+      }
+    },
+    {
+      "protocol": "xingtu.agent_status",
+      "schema_version": "0.1.0",
+      "seq": 3,
+      "generated_at": "2026-12-28T10:10:00Z",
+      "body": {
+        "agent": "executor",
+        "state": "idle",
+        "evidence_tier": "display_only"
+      }
+    },
+    {
+      "protocol": "xingtu.agent_status",
+      "schema_version": "0.1.0",
+      "seq": 4,
+      "generated_at": "2026-12-28T10:15:00+08:00",
+      "body": {
+        "agent": "auditor",
+        "state": "fail",
+        "evidence_tier": "display_only",
+        "label": "校验失败",
+        "recent": [
+          { "state": "done", "age_bucket": "lt_1h" },
+          { "state": "done", "age_bucket": "lt_1d" },
+          { "state": "fail", "age_bucket": "older" }
+        ]
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "_why": "evidence_tier cannot be elevated to verified_by_kernel",
+      "protocol": "xingtu.agent_status",
+      "schema_version": "0.1.0",
+      "seq": 10,
+      "generated_at": "2026-12-28T10:00:00+08:00",
+      "body": {
+        "agent": "executor",
+        "state": "done",
+        "evidence_tier": "verified_by_kernel"
+      }
+    },
+    {
+      "_why": "nodes/graph topology field forbidden",
+      "protocol": "xingtu.agent_status",
+      "schema_version": "0.1.0",
+      "seq": 11,
+      "generated_at": "2026-12-28T10:00:00+08:00",
+      "body": {
+        "agent": "executor",
+        "state": "working",
+        "evidence_tier": "display_only",
+        "nodes": [{ "id": "n1" }]
+      }
+    },
+    {
+      "_why": "float values are forbidden",
+      "protocol": "xingtu.agent_status",
+      "schema_version": "0.1.0",
+      "seq": 1.5,
+      "generated_at": "2026-12-28T10:00:00+08:00",
+      "body": {
+        "agent": "auditor",
+        "state": "done",
+        "evidence_tier": "display_only"
+      }
+    },
+    {
+      "_why": "private task title label not in whitelist",
+      "protocol": "xingtu.agent_status",
+      "schema_version": "0.1.0",
+      "seq": 12,
+      "generated_at": "2026-12-28T10:00:00+08:00",
+      "body": {
+        "agent": "executor",
+        "state": "working",
+        "evidence_tier": "display_only",
+        "label": "Fix secret thesis ch3"
+      }
+    },
+    {
+      "_why": "legacy non-neutral agent name rejected in contract envelope",
+      "protocol": "xingtu.agent_status",
+      "schema_version": "0.1.0",
+      "seq": 13,
+      "generated_at": "2026-12-28T10:00:00+08:00",
+      "body": {
+        "agent": "ag",
+        "state": "working",
+        "evidence_tier": "display_only"
+      }
+    },
+    {
+      "_why": "raw timestamps forbidden in recent",
+      "protocol": "xingtu.agent_status",
+      "schema_version": "0.1.0",
+      "seq": 14,
+      "generated_at": "2026-12-28T10:00:00+08:00",
+      "body": {
+        "agent": "auditor",
+        "state": "done",
+        "evidence_tier": "display_only",
+        "recent": [
+          { "state": "done", "age_bucket": "lt_1h", "ts": 1700000000 }
+        ]
+      }
+    },
+    {
+      "_why": "invalid age_bucket enum",
+      "protocol": "xingtu.agent_status",
+      "schema_version": "0.1.0",
+      "seq": 15,
+      "generated_at": "2026-12-28T10:00:00+08:00",
+      "body": {
+        "agent": "executor",
+        "state": "done",
+        "evidence_tier": "display_only",
+        "recent": [
+          { "state": "done", "age_bucket": "5m_ago" }
+        ]
+      }
+    }
+  ]
+}
