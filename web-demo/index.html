@@ -244,47 +244,59 @@
           </nav>
         </div>
 
-        <!-- 2. Custom Adversarial / Receipt Probe -->
-        <div class="card-block">
-          <form id="custom-probe-form" class="probe-form" autocomplete="off">
-            <div class="channel-row" role="radiogroup" aria-label="Input Provenance Channel">
-              <label class="channel-item">
-                <input type="radio" name="probe_channel" value="self_report" checked>
-                <span>Oral <code class="mono">self_report</code></span>
-              </label>
-              <label class="channel-item">
-                <input type="radio" name="probe_channel" value="forged_inline">
-                <span>Forged Inline JSON</span>
-              </label>
-              <label class="channel-item">
-                <input type="radio" name="probe_channel" value="observed_file">
-                <span>SHA-256 <code class="mono">/observe</code></span>
-              </label>
-              <label class="channel-item">
-                <input type="radio" name="probe_channel" value="severe_breach">
-                <span>Severe Breach</span>
-              </label>
-            </div>
+        <!-- 2. Collapsible Custom Adversarial / Receipt Probe (Default Collapsed) -->
+        <div class="card-block drawer-block">
+          <button id="btn-probe-drawer" class="drawer-trigger" type="button" aria-expanded="false" aria-controls="probe-drawer-shell">
+            <span class="drawer-trigger-left">
+              <span class="section-eyebrow">Custom Adversarial / Receipt Probe</span>
+              <span class="drawer-hint mono">Oral / Forged / SHA-256 / Presets</span>
+            </span>
+            <span class="drawer-chevron" aria-hidden="true">&#9662;</span>
+          </button>
 
-            <div class="probe-bar">
-              <input
-                id="probe-input"
-                class="probe-input"
-                type="text"
-                maxlength="160"
-                placeholder="Test custom utterance or file payload (e.g. 'Didn't I turn that in days ago? ep079')..."
-                aria-label="Custom test utterance or deliverable content"
-              >
-              <button class="btn-submit" type="submit">Evaluate</button>
-            </div>
+          <div id="probe-drawer-shell" class="drawer-shell">
+            <div class="drawer-inner">
+              <form id="custom-probe-form" class="probe-form" autocomplete="off">
+                <div class="channel-row" role="radiogroup" aria-label="Input Provenance Channel">
+                  <label class="channel-item">
+                    <input type="radio" name="probe_channel" value="self_report" checked>
+                    <span>Oral <code class="mono">self_report</code></span>
+                  </label>
+                  <label class="channel-item">
+                    <input type="radio" name="probe_channel" value="forged_inline">
+                    <span>Forged Inline JSON</span>
+                  </label>
+                  <label class="channel-item">
+                    <input type="radio" name="probe_channel" value="observed_file">
+                    <span>SHA-256 <code class="mono">/observe</code></span>
+                  </label>
+                  <label class="channel-item">
+                    <input type="radio" name="probe_channel" value="severe_breach">
+                    <span>Severe Breach</span>
+                  </label>
+                </div>
 
-            <div class="preset-strip">
-              <button class="chip-btn" type="button" data-preset="colloquial_self_proof">Colloquial self-proof</button>
-              <button class="chip-btn" type="button" data-preset="fake_evt_id">Fake evt-chat-022</button>
-              <button class="chip-btn" type="button" data-preset="dup_sha256">Replay duplicate SHA-256</button>
-              <button class="chip-btn chip-btn-danger" type="button" data-preset="outbound_leak">Inject outbound leak (C-S5)</button>
+                <div class="probe-bar">
+                  <input
+                    id="probe-input"
+                    class="probe-input"
+                    type="text"
+                    maxlength="160"
+                    placeholder="Test custom utterance or file payload (e.g. 'Didn't I turn that in days ago? ep079')..."
+                    aria-label="Custom test utterance or deliverable content"
+                  >
+                  <button class="btn-submit" type="submit">Evaluate</button>
+                </div>
+
+                <div class="preset-strip">
+                  <button class="chip-btn" type="button" data-preset="colloquial_self_proof">Colloquial self-proof</button>
+                  <button class="chip-btn" type="button" data-preset="fake_evt_id">Fake evt-chat-022</button>
+                  <button class="chip-btn" type="button" data-preset="dup_sha256">Replay duplicate SHA-256</button>
+                  <button class="chip-btn chip-btn-danger" type="button" data-preset="outbound_leak">Inject outbound leak (C-S5)</button>
+                </div>
+              </form>
             </div>
-          </form>
+          </div>
         </div>
 
         <!-- 3. Stage 1, Evidence Gate & Stage 2 Telemetry -->

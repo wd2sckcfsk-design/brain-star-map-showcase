@@ -553,6 +553,17 @@
       }).observe(el, { childList: true, characterData: true, subtree: true });
     });
 
+    // Collapsible Custom Probe Drawer (default collapsed)
+    var probeToggle = document.getElementById("btn-probe-drawer");
+    var probeShell = document.getElementById("probe-drawer-shell");
+    if (probeToggle && probeShell) {
+      probeToggle.addEventListener("click", function () {
+        var next = probeToggle.getAttribute("aria-expanded") !== "true";
+        probeToggle.setAttribute("aria-expanded", String(next));
+        probeShell.classList.toggle("is-open", next);
+      });
+    }
+
     // Collapsible JSON Drawer
     var drawerToggle = document.getElementById("btn-json-drawer");
     var drawerShell = document.getElementById("json-drawer-shell");

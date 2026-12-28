@@ -152,8 +152,8 @@
       ctx.clearRect(0, 0, w, h);
 
       var cx = w * 0.5;
-      var cy = h * 0.54;
-      var maxR = Math.min(w, h) * 0.37;
+      var cy = h * 0.55;
+      var maxR = Math.min(w, h) * 0.355;
       var buckets = [
         { key: "lt_1h", label: "lt_1h", r: maxR * 0.56 },
         { key: "lt_1d", label: "lt_1d", r: maxR * 0.80 },
@@ -172,10 +172,10 @@
 
         // Label cleanly at top of each orbit ring with dark pill backing
         var ly = cy - b.r;
-        ctx.fillStyle = "rgba(8,10,16,0.92)";
-        ctx.fillRect(cx - 19, ly - 7, 38, 13);
-        ctx.fillStyle = "rgba(160,167,184,0.82)";
-        ctx.font = "9.5px 'JetBrains Mono', Consolas, monospace";
+        ctx.fillStyle = "rgba(8,10,16,0.94)";
+        ctx.fillRect(cx - 24, ly - 9, 48, 16);
+        ctx.fillStyle = "#E5E7EF";
+        ctx.font = "500 11.5px 'JetBrains Mono', Consolas, monospace";
         ctx.textAlign = "center";
         ctx.fillText(b.label, cx, ly + 3);
       });
@@ -221,9 +221,9 @@
       ctx.font = "600 11px 'JetBrains Mono', Consolas, monospace";
       ctx.textAlign = "center";
       ctx.fillText(curState.toUpperCase(), cx, cy - 2);
-      ctx.fillStyle = "rgba(160,167,184,0.82)";
-      ctx.font = "8.5px 'JetBrains Mono', Consolas, monospace";
-      ctx.fillText("display_only", cx, cy + 12);
+      ctx.fillStyle = "rgba(229,231,239,0.88)";
+      ctx.font = "10px 'JetBrains Mono', Consolas, monospace";
+      ctx.fillText("display_only", cx, cy + 13);
     }
 
     function drawAuditorVerdictRing() {
@@ -291,8 +291,8 @@
       ctx.font = "600 12px 'JetBrains Mono', Consolas, monospace";
       ctx.textAlign = "center";
       ctx.fillText(auditTally.latest === "PASS_WITH_NOTES" ? "NOTES" : auditTally.latest, cx, cy - 2);
-      ctx.fillStyle = "rgba(160,167,184,0.78)";
-      ctx.font = "9.5px 'JetBrains Mono', Consolas, monospace";
+      ctx.fillStyle = "rgba(229,231,239,0.88)";
+      ctx.font = "10.5px 'JetBrains Mono', Consolas, monospace";
       ctx.fillText(total + " REVIEWS", cx, cy + 14);
     }
 

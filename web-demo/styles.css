@@ -11,7 +11,7 @@
   --fg-white: #F7F8FA;
   --fg-primary: #E5E7EF;
   --fg-secondary: #A0A7B8;
-  --fg-muted: #6C7385;
+  --fg-muted: #A0A7B8;
 
   --starlight-silver: #CBD5E1;
   --starlight-ice: #9CC2E6;
@@ -397,22 +397,27 @@ body.is-console-active .pane-visual {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  height: 38px;
-  white-space: nowrap;
+  flex-wrap: wrap;
+  row-gap: 8px;
+  column-gap: 12px;
+  min-height: 38px;
+  height: auto;
 }
 
 .topbar-brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 8px 10px;
   min-width: 0;
 }
 
 .topbar-actions {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
+  min-width: 0;
 }
 
 .brand-orb {
@@ -544,6 +549,8 @@ body.is-console-active .pane-visual {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  row-gap: 8px;
   gap: 12px;
   min-width: 0;
 }
@@ -778,7 +785,27 @@ button {
 
 .probe-input:focus {
   outline: none;
-  border-color: rgba(255, 255, 255, 0.34);
+  border-color: rgba(203, 213, 225, 0.55);
+}
+
+.probe-input:focus-visible {
+  outline: 2px solid #9CC2E6;
+  outline-offset: 1px;
+  border-color: #CBD5E1;
+  box-shadow: 0 0 0 3px rgba(156, 194, 230, 0.22);
+}
+
+.btn-ghost:focus-visible,
+.btn-primary:focus-visible,
+.btn-submit:focus-visible,
+.act-btn:focus-visible,
+.role-pill-btn:focus-visible,
+.drawer-trigger:focus-visible,
+.seg-btn:focus-visible,
+.btn-disconnect:focus-visible,
+.chip-btn:focus-visible {
+  outline: 2px solid rgba(156, 194, 230, 0.85);
+  outline-offset: 2px;
 }
 
 .preset-strip {
@@ -955,9 +982,9 @@ button {
 
 .axis-track {
   position: relative;
-  height: 5px;
-  background: var(--well-bg);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  height: 7px;
+  background: rgba(160, 167, 184, 0.16);
+  border: 1px solid rgba(203, 213, 225, 0.24);
   border-radius: 999px;
   overflow: hidden;
 }
@@ -967,8 +994,8 @@ button {
   left: 50%;
   top: 0;
   bottom: 0;
-  width: 1px;
-  background: rgba(255, 255, 255, 0.22);
+  width: 1.5px;
+  background: rgba(247, 248, 250, 0.50);
   z-index: 2;
 }
 
@@ -1079,6 +1106,7 @@ button {
 .client-toolbar {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
   flex-shrink: 0;
 }
@@ -1509,7 +1537,12 @@ button {
   gap: 10px;
 }
 
+.drawer-shell:not(.is-open) .drawer-inner {
+  visibility: hidden;
+}
+
 .drawer-shell.is-open .drawer-inner {
+  visibility: visible;
   padding-top: 14px;
 }
 
@@ -1976,6 +2009,47 @@ body[data-fx-tier="T3"] .score-pop {
   }
 }
 
+@media (max-width: 760px) {
+  .intro-topbar {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+  .intro-coord {
+    font-size: 9.5px;
+    letter-spacing: 0.06em;
+    line-height: 1.35;
+  }
+  .intro-cta-row {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .intro-credit {
+    position: static;
+    right: auto;
+    bottom: auto;
+    text-align: center;
+    margin-top: 4px;
+  }
+}
+
+@media (max-width: 680px) {
+  .topbar-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .stepper-track {
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+  .act-btn {
+    flex: 0 0 auto;
+    min-width: max-content;
+    padding: 7px 12px;
+  }
+}
+
 @media (max-width: 720px) {
   .silhouette-trio {
     gap: 18px;
@@ -1990,5 +2064,81 @@ body[data-fx-tier="T3"] .score-pop {
   }
   .char-sub {
     display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .intro-stage {
+    padding: 14px 12px 14px;
+    overflow-y: auto;
+  }
+  .silhouette-trio {
+    width: 100%;
+    max-width: 100%;
+    gap: 6px;
+    padding: 0 2px;
+  }
+  .char-anchor {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: calc(33.333% - 4px);
+  }
+  .silhouette-svg {
+    width: 66px;
+    height: 92px;
+  }
+  .silhouette-svg-core {
+    width: 80px;
+    height: 112px;
+  }
+  .char-nameplate {
+    padding: 4px 5px;
+    max-width: 100%;
+  }
+  .char-id {
+    font-size: 8.5px;
+    letter-spacing: 0.02em;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 520px) {
+  .app-shell {
+    padding: 12px 14px 22px;
+  }
+  .card-block {
+    padding: 14px 16px;
+  }
+  .drawer-block {
+    padding: 12px 16px 14px;
+  }
+  .probe-bar {
+    height: auto;
+    flex-wrap: wrap;
+  }
+  .probe-input {
+    min-height: 36px;
+    width: 100%;
+  }
+  .btn-submit {
+    height: 34px;
+  }
+  .axis-row {
+    grid-template-columns: 124px minmax(0, 1fr) 28px;
+    gap: 8px;
+  }
+  .tel-line {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+  .state-pills {
+    overflow-x: auto;
+  }
+  .state-pill {
+    flex: 0 0 auto;
+    padding: 4px 8px;
   }
 }
