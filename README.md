@@ -114,11 +114,16 @@ This repository is strictly standalone, fully sanitized, and requires **Python 3
 ├── demo_walkthrough.py                    # Offline 5-act closed-loop walkthrough (stdlib only)
 ├── web-demo/                              # Zero-backend static HTML/CSS/JS interactive sandbox
 │   ├── assets/
-│   │   └── hero-bg.jpg                    # 4K (3840x2160) Atacama La Silla Milky Way (ESO/M. Zamani, CC BY 4.0)
-│   ├── index.html                         # 4K intro stage + DOF console + 3D star-map projection UI
-│   ├── styles.css                         # Optical DOF transitions, specular glass & 1.6x focus modal
+│   │   ├── hero-bg.jpg                    # 4K (3840x2160) Atacama La Silla Milky Way (ESO/M. Zamani, CC BY 4.0)
+│   │   └── hero-bg-blur.jpg               # 1280x720 pre-blurred backdrop (opacity crossfade, zero live blur)
+│   ├── fixtures/
+│   │   └── agent_status.sample.js         # Synthetic Executor/Auditor payloads (agent_status/v0 valid)
+│   ├── index.html                         # 4K backlit silhouette scene + 3 differentiated role views
+│   ├── styles.css                         # Rim-lit silhouettes, specular glass, T2/T3 fallbacks & rings
+│   ├── router.js                          # Pure whitelisted hash router (#char=xingtu|executor|auditor)
+│   ├── role_views.js                      # Dive transitions, Status Orbit Ring & Audit Verdict Ring
 │   ├── app.js                             # Pure-JS SHA-256, v0 contract mirror & 5-act engine
-│   ├── starfield_fx.js                    # 60fps winter-snow->burst intro, 3D starfield & gate pulse FX
+│   ├── starfield_fx.js                    # T1/T2/T3 adaptive snow, offscreen glow sprites & 3D starfield
 │   └── .nojekyll                          # Direct GitHub Pages static serving marker
 ├── tests/
 │   └── test_web_demo_static.py            # Offline asset, DOM-binding, JS<->Py contract & leak audit

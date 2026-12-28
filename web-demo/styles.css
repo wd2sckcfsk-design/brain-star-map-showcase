@@ -97,13 +97,24 @@ code,
   background-size: cover;
   background-position: center 48%;
   background-repeat: no-repeat;
-  filter: blur(0px) brightness(0.84);
   transform: translate3d(var(--bg-px), var(--bg-py), 0) scale(1);
   animation: kenBurnsDrift 28s ease-in-out infinite alternate;
-  transition:
-    filter 0.72s var(--ease-dof),
-    opacity 0.72s var(--ease-dof);
-  will-change: transform, filter;
+  transition: transform 0.65s var(--ease-dof);
+  will-change: transform;
+}
+
+.cinema-bg-blur {
+  position: absolute;
+  inset: -24px;
+  background-color: #06070A;
+  background-image: url("assets/hero-bg-blur.jpg");
+  background-size: cover;
+  background-position: center 48%;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 0.52s var(--ease-dof), transform 0.52s var(--ease-dof);
+  will-change: opacity, transform;
 }
 
 @keyframes kenBurnsDrift {
@@ -115,14 +126,16 @@ code,
   }
 }
 
-/* Console Active: 4K Astrophotography Smoothly Defocuses & Darkens */
+/* Diving & Console Active: Crossfade to Pre-Blurred 1280px Backdrop (Zero Real-Time filter: blur) */
+body.is-diving-step2 .cinema-bg-blur,
+body.is-console-active .cinema-bg-blur {
+  opacity: 1;
+  transform: scale(1.0);
+}
+
 body.is-console-active .cinema-bg-photo {
-  filter: blur(14px) brightness(0.32);
   animation: none;
-  transform: translate3d(calc(var(--bg-px) * 0.45), calc(var(--bg-py) * 0.45), 0) scale(1.06);
-  transition:
-    filter 0.68s var(--ease-dof),
-    transform 0.68s var(--ease-dof);
+  transform: translate3d(0, 0, 0) scale(1.04);
 }
 
 .cinema-vignette {
@@ -173,6 +186,22 @@ body.is-console-active .intro-stage {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+}
+
+.intro-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fx-tier-badge {
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: rgba(203, 213, 225, 0.76);
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(12, 14, 20, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .intro-coord {
@@ -1594,7 +1623,372 @@ button {
   .drawer-shell,
   .pane-console,
   .pane-visual,
-  .intro-stage {
+  .intro-stage,
+  .cinema-bg-blur {
     transition: none !important;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   PR2: Backlit Silhouette Trio, 3-Step Dive, Role Views & T2/T3 Downgrades
+   ------------------------------------------------------------------------- */
+.intro-stage {
+  padding: 20px 36px 26px;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.intro-hero-overlay {
+  gap: 6px;
+  margin: 0 auto;
+}
+
+.intro-headline {
+  font-size: clamp(28px, 3.8vw, 48px);
+}
+
+.intro-lead {
+  font-size: 13px;
+  max-width: 620px;
+}
+
+.silhouette-trio {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(28px, 5vw, 84px);
+  margin: 0 auto;
+  padding: 4px 12px 0;
+  transition: transform 0.52s var(--ease-dof), opacity 0.35s var(--ease-dof);
+}
+
+.char-anchor {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+  transform-origin: center bottom;
+  transition: transform 0.36s var(--ease-dof), opacity 0.24s ease;
+}
+
+.char-anchor:hover {
+  transform: translateY(-4px);
+}
+
+.char-anchor:focus-visible .char-nameplate {
+  border-color: rgba(200, 216, 240, 0.72);
+}
+
+.char-figure {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transition: transform 0.36s var(--ease-dof);
+}
+
+.silhouette-svg {
+  width: 128px;
+  height: 176px;
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.65));
+}
+
+.silhouette-svg-core {
+  width: 152px;
+  height: 208px;
+}
+
+.char-anchor.is-selected .silhouette-svg {
+  filter: drop-shadow(0 0 18px rgba(200, 216, 240, 0.22)) drop-shadow(0 14px 26px rgba(0, 0, 0, 0.72));
+}
+
+.char-anchor.is-pinged .char-figure {
+  animation: charBreathPing 0.42s var(--ease-dof);
+}
+
+@keyframes charBreathPing {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.045) translateY(-3px);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.char-nameplate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 5px 12px;
+  border-radius: 7px;
+  background: rgba(10, 12, 18, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: border-color 0.22s ease, background 0.22s ease;
+}
+
+.char-anchor.is-selected .char-nameplate {
+  background: rgba(18, 23, 34, 0.86);
+  border-color: rgba(200, 216, 240, 0.48);
+}
+
+.char-id {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--fg-white);
+  white-space: nowrap;
+}
+
+.char-sub {
+  font-size: 9.5px;
+  color: rgba(203, 213, 225, 0.66);
+  white-space: nowrap;
+}
+
+.scene-bottom-dock {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.scene-feedback-line {
+  margin: 0;
+  font-size: 11px;
+  color: rgba(226, 232, 240, 0.82);
+  text-align: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(8, 10, 16, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  max-width: min(760px, 92vw);
+}
+
+/* 3-Step Dive Choreography: 0-200ms fade others -> 200-700ms zoom -> 700-1000ms enter */
+body.is-diving-step1 .char-anchor:not(.is-selected) {
+  opacity: 0;
+  transform: translateY(10px) scale(0.94);
+  pointer-events: none;
+}
+
+body.is-diving-step2 .silhouette-trio {
+  transform: scale(1.16);
+}
+
+body.is-diving-step2 .char-anchor.is-selected {
+  opacity: 0.28;
+  transform: scale(1.18) translateY(-10px);
+}
+
+body.is-diving-step2 .intro-hero-overlay,
+body.is-diving-step2 .scene-bottom-dock {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+body.is-returning-scene .intro-stage {
+  transition: opacity 0.5s var(--ease-dof), transform 0.5s var(--ease-dof), visibility 0.5s;
+}
+
+/* Console Role Switcher Pills */
+.role-switch-pills {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 7px;
+  background: rgba(7, 8, 12, 0.72);
+  border: 1px solid var(--border-hairline);
+}
+
+.role-pill-btn {
+  border: none;
+  background: transparent;
+  color: var(--fg-muted);
+  font-size: 11px;
+  font-weight: 550;
+  padding: 4px 9px;
+  border-radius: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.18s ease, background 0.18s ease;
+}
+
+.role-pill-btn:hover {
+  color: var(--fg-white);
+}
+
+.role-pill-btn.active {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--fg-white);
+}
+
+.role-view {
+  animation: roleViewIn 0.36s var(--ease-dof);
+}
+
+@keyframes roleViewIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Executor Status Orbit Ring & Auditor Verdict Ring */
+.orbit-ring-stage {
+  width: 100%;
+  height: 280px;
+  border-radius: 11px;
+  background: radial-gradient(circle at 50% 50%, rgba(156, 194, 230, 0.05) 0%, rgba(6, 7, 10, 0.58) 78%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.role-ring-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ring-legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 11px;
+  color: var(--fg-secondary);
+}
+
+.ring-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lg-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.lg-working { background: #9CC2E6; }
+.lg-done { background: #6EE7B7; }
+.lg-idle { background: #717A8E; }
+.lg-fail { background: #F87171; }
+.lg-notes { background: #E5A93C; }
+
+#executor-json-viewer,
+#auditor-json-viewer {
+  max-height: 330px;
+  overflow-y: auto;
+}
+
+.tally-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.tally-cell {
+  padding: 12px 10px;
+  border-radius: 8px;
+  background: var(--well-bg);
+  border: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.tally-num {
+  font-size: 22px;
+  font-weight: 650;
+  color: var(--fg-white);
+}
+
+.tally-lbl {
+  font-size: 9.5px;
+  color: var(--fg-muted);
+  white-space: nowrap;
+}
+
+/* T2 / T3 Adaptive Performance Downgrades */
+body[data-fx-tier="T2"] .cinema-bg-photo,
+body[data-fx-tier="T3"] .cinema-bg-photo {
+  animation: none !important;
+}
+
+body[data-fx-tier="T2"] .glass-card,
+body[data-fx-tier="T3"] .glass-card,
+body[data-fx-tier="T2"] .speech-bubble,
+body[data-fx-tier="T3"] .speech-bubble,
+body[data-fx-tier="T2"] .intro-skip-btn,
+body[data-fx-tier="T3"] .intro-skip-btn,
+body[data-fx-tier="T2"] .orb-focus-backdrop,
+body[data-fx-tier="T3"] .orb-focus-backdrop {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+body[data-fx-tier="T2"] .glass-card,
+body[data-fx-tier="T3"] .glass-card {
+  background: rgba(13, 15, 22, 0.92);
+}
+
+body[data-fx-tier="T3"] .intro-stage,
+body[data-fx-tier="T3"] .cinema-bg-blur,
+body[data-fx-tier="T3"] .pane-console,
+body[data-fx-tier="T3"] .pane-visual,
+body[data-fx-tier="T3"] .axis-fill,
+body[data-fx-tier="T3"] .drawer-shell {
+  transition-duration: 0.14s !important;
+}
+
+body[data-fx-tier="T3"] .role-view,
+body[data-fx-tier="T3"] .speech-bubble,
+body[data-fx-tier="T3"] .bubble-suppressed,
+body[data-fx-tier="T3"] .telemetry-table.dof-refocus,
+body[data-fx-tier="T3"] .bubble-mount.privacy-blur-sweep,
+body[data-fx-tier="T3"] .score-pop {
+  animation: none !important;
+}
+
+@media (max-width: 1120px) {
+  .topbar-actions .protocol-tag-subtle {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .silhouette-trio {
+    gap: 18px;
+  }
+  .silhouette-svg {
+    width: 92px;
+    height: 126px;
+  }
+  .silhouette-svg-core {
+    width: 110px;
+    height: 152px;
+  }
+  .char-sub {
+    display: none;
   }
 }

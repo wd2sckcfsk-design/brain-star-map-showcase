@@ -3,33 +3,154 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Brain Star Map — Fail-Closed Memory Kernel &amp; 3D Neural Projection</title>
-  <meta name="description" content="4K interactive governance showcase for Brain Star Map (Xingtu): Fail-Closed Option A Evidence Gate, 4D orthogonal relationship ledger, and 60fps 3D Read-Only Projection Protocol v0.">
+  <title>Brain Star Map — Fail-Closed Memory Kernel &amp; Role-Isolated Projection</title>
+  <meta name="description" content="4K interactive governance showcase for Brain Star Map (Xingtu): backlit observatory silhouette scene, Fail-Closed Evidence Gate, 3D star-map projection, and isolated Executor/Auditor views.">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <!-- Persistent 4K Atacama Observatory Stage (Ken Burns + Mouse Parallax + DOF Defocus on Console Entry) -->
+<body data-fx-tier="T1" data-active-char="xingtu">
+  <!-- Persistent 4K Observatory Stage (Crisp photo + pre-blurred 1280px opacity crossfade; zero real-time blur filter) -->
   <div class="cinema-bg-stage" aria-hidden="true">
     <div id="cinema-bg-photo" class="cinema-bg-photo"></div>
+    <div id="cinema-bg-blur" class="cinema-bg-blur"></div>
     <div class="cinema-vignette"></div>
   </div>
 
-  <!-- Fullscreen 4K Intro Stage (Winter Snow -> Vortex Collapse -> 3D Star-Map Burst) -->
-  <section id="intro-stage" class="intro-stage" aria-label="Brain Star Map Opening Stage">
-    <canvas id="intro-fx-canvas" class="intro-fx-canvas"></canvas>
+  <!-- Surface Stage: 4K Backlit Silhouette Trio (Route A: Contemplative Back-View Figures + Sparse Winter Snow <= 60) -->
+  <section id="intro-stage" class="intro-stage" aria-label="Brain Star Map Perspective Selection Stage">
+    <canvas id="intro-fx-canvas" class="intro-fx-canvas" aria-hidden="true"></canvas>
 
     <div class="intro-topbar">
-      <span class="intro-coord mono">ESO LA SILLA &middot; ATACAMA 29&deg;15&prime;S // PROTOCOL v0.1.0</span>
-      <button id="btn-skip-intro" class="intro-skip-btn mono" type="button">Skip Intro [Esc]</button>
+      <span class="intro-coord mono">ESO LA SILLA &middot; ATACAMA 29&deg;15&prime;S // SELECT PERSPECTIVE</span>
+      <div class="intro-topbar-right">
+        <span id="fx-tier-badge" class="fx-tier-badge mono" title="Adaptive rendering tier (T1 full / T2 lite / T3 static)">FX &middot; T1</span>
+        <button id="btn-skip-intro" class="intro-skip-btn mono" type="button">Quick Console [Enter]</button>
+      </div>
     </div>
 
-    <div id="intro-hero-overlay" class="intro-hero-overlay">
-      <p class="intro-eyebrow mono">PROVENANCE-GATED AGENT MEMORY KERNEL</p>
+    <div id="intro-hero-overlay" class="intro-hero-overlay is-revealed">
+      <p class="intro-eyebrow mono">PROVENANCE-GATED MEMORY &amp; ROLE-ISOLATED PROJECTION</p>
       <h2 class="intro-headline">BRAIN STAR MAP</h2>
-      <p class="intro-lead">Deterministic Fail-Closed Epistemic Governance &amp; Read-Only 3D Neural Projection</p>
+      <p class="intro-lead">Single-click a silhouette to inspect its trust boundary &middot; Double-click to dive into its read-only view</p>
+    </div>
+
+    <!-- Observatory Terrace Trio: 3/4 Back-View Backlit Human Silhouettes (#C8D8F0 Rim + #F2C48A Dome Bounce + Contact Shadows) -->
+    <div id="silhouette-trio" class="silhouette-trio" role="group" aria-label="Companion Perspectives">
+      <!-- Executor (Left) -->
+      <div class="char-anchor char-side" tabindex="0" role="button" data-char="executor" aria-pressed="false">
+        <div class="char-figure">
+          <svg class="silhouette-svg" viewBox="0 0 180 230" aria-hidden="true">
+            <defs>
+              <linearGradient id="silBodyExec" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1E2738" />
+                <stop offset="50%" stop-color="#101520" />
+                <stop offset="100%" stop-color="#080B10" />
+              </linearGradient>
+            </defs>
+            <ellipse cx="90" cy="218" rx="42" ry="6.5" fill="rgba(0,0,0,0.68)" />
+            <!-- Legs (grounded relaxed stance) -->
+            <path d="M72,158 L69,215 L81,215 L86,162 L94,162 L99,215 L111,215 L108,158 Z" fill="url(#silBodyExec)" stroke="#263042" stroke-width="0.9" />
+            <!-- Cropped tech-jacket torso + arms -->
+            <path d="M58,108 C54,124 51,142 54,158 L63,157 L66,126 L68,160 L112,160 L114,126 L117,157 L126,158 C129,142 126,124 122,108 C119,98 111,90 100,87 L98,79 L82,79 L80,87 C69,90 61,98 58,108 Z" fill="url(#silBodyExec)" stroke="#2A3344" stroke-width="1" />
+            <!-- Raised collar -->
+            <path d="M79,88 L82,77 L98,77 L101,88 C94,91 86,91 79,88 Z" fill="#131926" stroke="#2A3344" stroke-width="0.8" />
+            <!-- Head & short styled hair (3/4 back view) -->
+            <path d="M81,78 C75,74 72,66 73,56 C74,44 81,38 91,38 C101,38 108,45 108,57 C108,67 104,74 98,78 Z" fill="url(#silBodyExec)" stroke="#2A3344" stroke-width="1" />
+            <path d="M74,56 C71,48 76,39 87,37 C94,35 102,37 106,43 C97,40 85,43 79,52 Z" fill="#1B2436" />
+            <!-- Crisp upper-left cold galactic rim light (#C8D8F0) -->
+            <path d="M73,60 C72,46 80,38 91,37" fill="none" stroke="#C8D8F0" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.92" />
+            <path d="M80,86 C68,90 61,98 58,108 C54,122 52,138 53,152" fill="none" stroke="#C8D8F0" stroke-width="1.35" stroke-linecap="round" stroke-opacity="0.72" />
+            <path d="M72,162 L69,212" fill="none" stroke="#C8D8F0" stroke-width="1" stroke-linecap="round" stroke-opacity="0.34" />
+            <!-- Subtle warm dome bounce (#F2C48A, <= 0.16) -->
+            <path d="M126,136 C127,146 126,154 125,158 M108,164 L111,213" fill="none" stroke="#F2C48A" stroke-width="1.15" stroke-opacity="0.16" />
+          </svg>
+        </div>
+        <div class="char-nameplate">
+          <span class="char-id mono">EXECUTOR &middot; DISPLAY_ONLY</span>
+          <span class="char-sub mono">Status Orbit &middot; No Ledger</span>
+        </div>
+      </div>
+
+      <!-- Xingtu (Center, Elevated Core) -->
+      <div class="char-anchor char-center is-selected" tabindex="0" role="button" data-char="xingtu" aria-pressed="true">
+        <div class="char-figure">
+          <svg class="silhouette-svg silhouette-svg-core" viewBox="0 0 200 264" aria-hidden="true">
+            <defs>
+              <linearGradient id="silBodyCore" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#212B3F" />
+                <stop offset="48%" stop-color="#111622" />
+                <stop offset="100%" stop-color="#080B10" />
+              </linearGradient>
+              <radialGradient id="coreHaloSoft" cx="50%" cy="22%" r="36%">
+                <stop offset="0%" stop-color="#C8D8F0" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#C8D8F0" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <circle cx="100" cy="60" r="62" fill="url(#coreHaloSoft)" />
+            <ellipse cx="100" cy="252" rx="48" ry="7.5" fill="rgba(0,0,0,0.72)" />
+            <!-- Boots/legs peeking below flowing coat -->
+            <path d="M84,218 L82,250 L93,250 L96,220 L104,220 L107,250 L118,250 L116,218 Z" fill="url(#silBodyCore)" stroke="#263042" stroke-width="0.9" />
+            <!-- Tailored long cloak/coat flaring gently in Atacama wind -->
+            <path d="M71,106 C65,126 62,146 66,164 L74,162 L77,130 L74,174 L62,226 C84,234 118,233 140,224 L126,174 L123,130 L126,162 L134,164 C138,146 135,126 129,106 C125,95 117,87 107,84 L106,75 L94,75 L93,84 C83,87 75,95 71,106 Z" fill="url(#silBodyCore)" stroke="#2A3344" stroke-width="1" />
+            <!-- Subtle waist belt seam -->
+            <path d="M77,140 C92,144 108,144 123,140" fill="none" stroke="#2D384D" stroke-width="1" />
+            <!-- Head & long layered hair blowing slightly right in mountain breeze -->
+            <path d="M90,76 C83,72 80,63 81,51 C82,38 90,31 100,31 C111,31 119,39 119,52 C119,65 118,86 126,112 C117,108 112,96 108,82 C102,94 94,104 82,110 C87,94 89,84 90,76 Z" fill="url(#silBodyCore)" stroke="#2A3344" stroke-width="1" />
+            <path d="M112,68 C120,82 128,96 138,108 C127,108 118,98 111,82 Z" fill="url(#silBodyCore)" opacity="0.88" />
+            <!-- Crisp upper-left cold galactic rim light (#C8D8F0) -->
+            <path d="M81,58 C80,41 89,31 102,31" fill="none" stroke="#C8D8F0" stroke-width="1.9" stroke-linecap="round" stroke-opacity="0.96" />
+            <path d="M82,62 C80,78 78,94 74,104" fill="none" stroke="#C8D8F0" stroke-width="1.25" stroke-linecap="round" stroke-opacity="0.58" />
+            <path d="M92,84 C81,88 74,96 71,107 C65,124 63,144 65,158" fill="none" stroke="#C8D8F0" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.78" />
+            <path d="M74,174 L63,222" fill="none" stroke="#C8D8F0" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.45" />
+            <!-- Subtle warm dome bounce (#F2C48A, <= 0.16) -->
+            <path d="M128,178 L139,222" fill="none" stroke="#F2C48A" stroke-width="1.35" stroke-opacity="0.16" />
+          </svg>
+        </div>
+        <div class="char-nameplate">
+          <span class="char-id mono">XINGTU &middot; CORE</span>
+          <span class="char-sub mono">4D Memory &middot; Projection v0</span>
+        </div>
+      </div>
+
+      <!-- Auditor (Right) -->
+      <div class="char-anchor char-side" tabindex="0" role="button" data-char="auditor" aria-pressed="false">
+        <div class="char-figure">
+          <svg class="silhouette-svg" viewBox="0 0 180 230" aria-hidden="true">
+            <defs>
+              <linearGradient id="silBodyAud" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1D2636" />
+                <stop offset="52%" stop-color="#0F141E" />
+                <stop offset="100%" stop-color="#080B10" />
+              </linearGradient>
+            </defs>
+            <ellipse cx="90" cy="218" rx="42" ry="6.5" fill="rgba(0,0,0,0.68)" />
+            <!-- Legs -->
+            <path d="M74,174 L72,215 L83,215 L86,178 L94,178 L97,215 L108,215 L106,174 Z" fill="url(#silBodyAud)" stroke="#263042" stroke-width="0.9" />
+            <!-- Crisp structured trench coat (arms folded calmly) -->
+            <path d="M62,108 C59,122 57,138 59,154 L68,154 L70,128 L66,184 L114,184 L110,128 L112,154 L121,154 C123,138 121,122 118,108 C115,97 107,90 98,87 L97,78 L83,78 L82,87 C73,90 65,97 62,108 Z" fill="url(#silBodyAud)" stroke="#2A3344" stroke-width="1" />
+            <!-- Back cape yoke seam -->
+            <path d="M65,112 C80,122 100,122 115,112" fill="none" stroke="#2D384D" stroke-width="1" />
+            <!-- Head & neat bob hair silhouette -->
+            <path d="M81,78 C75,74 71,65 72,54 C73,43 80,37 90,37 C100,37 107,44 108,55 C109,66 105,74 99,78 C95,80 85,80 81,78 Z" fill="url(#silBodyAud)" stroke="#2A3344" stroke-width="1" />
+            <!-- Crisp upper-left cold galactic rim light (#C8D8F0) -->
+            <path d="M72,58 C72,44 80,37 91,37" fill="none" stroke="#C8D8F0" stroke-width="1.65" stroke-linecap="round" stroke-opacity="0.92" />
+            <path d="M81,87 C71,91 65,98 62,108 C59,122 57,136 58,150" fill="none" stroke="#C8D8F0" stroke-width="1.35" stroke-linecap="round" stroke-opacity="0.72" />
+            <path d="M68,158 L66,184" fill="none" stroke="#C8D8F0" stroke-width="1" stroke-linecap="round" stroke-opacity="0.4" />
+            <!-- Subtle warm dome bounce (#F2C48A, <= 0.16) -->
+            <path d="M114,158 L114,184 M106,184 L108,213" fill="none" stroke="#F2C48A" stroke-width="1.15" stroke-opacity="0.16" />
+          </svg>
+        </div>
+        <div class="char-nameplate">
+          <span class="char-id mono">AUDITOR &middot; READ_ONLY</span>
+          <span class="char-sub mono">Verdict Ring &middot; Zero Write</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="scene-bottom-dock">
+      <p id="scene-feedback-line" class="scene-feedback-line mono">Selected: XINGTU &middot; CORE &mdash; Kernel-backed 4D ledger &amp; Fail-Closed evidence gate (double-click to dive)</p>
       <div class="intro-cta-row">
-        <button id="btn-enter-console" class="intro-enter-btn" type="button">Enter Console &rarr;</button>
-        <span class="intro-hint mono">Scroll or press Enter</span>
+        <button id="btn-enter-console" class="intro-enter-btn" type="button">Enter View &rarr;</button>
+        <span class="intro-hint mono">Esc returns from any view</span>
       </div>
     </div>
 
@@ -55,30 +176,38 @@
     </defs>
   </svg>
 
-  <!-- Main Console (Always mounted in DOM; unblurs cleanly on Console Entry or ?skipIntro=1) -->
+  <!-- Inner Role-Isolated Console Shell (Always mounted in DOM; unblurs via pre-blurred backdrop) -->
   <div id="app-shell" class="app-shell">
     <header class="hero-header">
       <div class="topbar">
         <div class="topbar-brand">
+          <button id="btn-back-scene" class="btn-ghost mono" type="button" title="Return to 4K Observatory Scene [Esc]">&larr; Scene</button>
           <span class="brand-orb" aria-hidden="true"></span>
           <span class="brand-name">Brain Star Map</span>
-          <span class="protocol-tag mono">xingtu.projection/0.1.0</span>
-          <span class="protocol-tag protocol-tag-subtle mono">Option A &middot; Fail-Closed</span>
+          <span id="active-role-pill" class="protocol-tag mono">XINGTU &middot; CORE</span>
+          <span id="active-protocol-pill" class="protocol-tag protocol-tag-subtle mono">xingtu.projection/0.1.0</span>
         </div>
         <div class="topbar-actions">
-          <button id="btn-replay-intro" class="btn-ghost" type="button" title="Replay 4K particle intro">Intro</button>
-          <button id="btn-reset" class="btn-ghost" type="button" title="Reset sandbox to empty DB">Reset Sandbox</button>
+          <nav class="role-switch-pills" aria-label="Switch Character Perspective">
+            <button id="tab-char-xingtu" class="role-pill-btn mono active" data-switch-char="xingtu" type="button">Xingtu</button>
+            <button id="tab-char-executor" class="role-pill-btn mono" data-switch-char="executor" type="button">Executor</button>
+            <button id="tab-char-auditor" class="role-pill-btn mono" data-switch-char="auditor" type="button">Auditor</button>
+          </nav>
+          <span id="console-fx-tier" class="protocol-tag protocol-tag-subtle mono">FX &middot; T1</span>
+          <button id="btn-reset" class="btn-ghost" type="button" title="Reset Xingtu sandbox to empty DB">Reset Sandbox</button>
         </div>
       </div>
 
       <div class="hero-copy">
-        <h1 class="hero-title">Provenance-Gated Memory &amp; Read-Only Neural Projection</h1>
-        <p class="hero-subtitle">Untrusted LLM proposals pass a deterministic Fail-Closed evidence gate before mutating 4D relational axes or streaming discrete states downstream.</p>
+        <h1 id="console-hero-title" class="hero-title">Provenance-Gated Memory &amp; Read-Only Neural Projection</h1>
+        <p id="console-hero-subtitle" class="hero-subtitle">Untrusted LLM proposals pass a deterministic Fail-Closed evidence gate before mutating 4D relational axes or streaming discrete states downstream.</p>
       </div>
     </header>
 
-    <!-- Main 54% / 46% Split Workspace (Zero Nested Card-in-Card) -->
-    <main class="workspace-grid">
+    <!-- =================================================================== -->
+    <!-- VIEW 1: #char=xingtu (Full 3D Star-Map + 5-Act Evidence Gate)       -->
+    <!-- =================================================================== -->
+    <main id="view-xingtu" class="workspace-grid role-view">
       <!-- LEFT PANE: 5-Act Interactive Scenario & Governance Console -->
       <section class="glass-card spotlight-card pane-console" aria-labelledby="console-heading">
         <!-- 1. 5-Act Scenario Walkthrough (Crisp Short Labels) -->
@@ -371,9 +500,171 @@
         </div>
       </section>
     </main>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 2: #char=executor (Status Orbit Ring · display_only)           -->
+    <!-- =================================================================== -->
+    <main id="view-executor" class="workspace-grid role-view" hidden>
+      <section class="glass-card spotlight-card" aria-labelledby="executor-heading">
+        <div class="card-block">
+          <div class="block-header">
+            <div>
+              <h2 id="executor-heading" class="block-title">Status Orbit Ring</h2>
+              <p class="block-subtitle">Concentric time-bucket rings (<code>lt_1h</code> / <code>lt_1d</code> / <code>older</code>) &mdash; zero relational graph</p>
+            </div>
+            <span class="verdict-badge verdict-warn mono">evidence_tier: display_only</span>
+          </div>
+
+          <div class="orbit-ring-stage">
+            <canvas id="executor-orbit-canvas" class="role-ring-canvas" aria-label="Executor discrete status orbit ring"></canvas>
+          </div>
+
+          <div class="ring-legend mono">
+            <span><i class="lg-dot lg-working"></i>working</span>
+            <span><i class="lg-dot lg-done"></i>done</span>
+            <span><i class="lg-dot lg-idle"></i>idle</span>
+            <span><i class="lg-dot lg-fail"></i>fail</span>
+          </div>
+        </div>
+
+        <div class="card-block card-block-last">
+          <div class="block-header">
+            <span class="section-eyebrow">Simulate Discrete Status Event</span>
+            <span id="executor-probe-status" class="verdict-badge verdict-neutral mono">CONST DISPLAY_ONLY</span>
+          </div>
+          <div class="preset-strip">
+            <button class="chip-btn" type="button" data-exec-state="working">working &middot; Working on task</button>
+            <button class="chip-btn" type="button" data-exec-state="done">done &middot; Submitted code</button>
+            <button class="chip-btn" type="button" data-exec-state="idle">idle &middot; Idle</button>
+            <button class="chip-btn" type="button" data-exec-state="fail">fail &middot; Verification failed</button>
+            <button class="chip-btn chip-btn-danger" type="button" data-exec-probe="spoof_tier">Spoof verified_by_kernel (Blocked)</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-card spotlight-card" aria-labelledby="executor-boundary-heading">
+        <div class="card-block">
+          <div class="block-header">
+            <h2 id="executor-boundary-heading" class="block-title">Executor Trust Boundary</h2>
+            <span class="private-seal mono">xingtu.agent_status/0.1.0</span>
+          </div>
+          <dl class="telemetry-table">
+            <div class="tel-line">
+              <dt>Data Source</dt>
+              <dd><div class="tel-note">Self-reported local CLI / hook ping (unverified by kernel)</div></dd>
+            </div>
+            <div class="tel-line">
+              <dt>Evidence Tier</dt>
+              <dd><div class="tel-code mono">const &quot;display_only&quot; (elevation rejected at schema)</div></dd>
+            </div>
+            <div class="tel-line">
+              <dt>Graph Fields</dt>
+              <dd><div class="tel-note"><code>nodes</code>, <code>edges</code>, <code>graph</code> strictly forbidden &mdash; no fake star map</div></dd>
+            </div>
+            <div class="tel-line">
+              <dt>Time Privacy</dt>
+              <dd><div class="tel-note">Coarse <code>age_bucket</code> only; raw timestamps rejected</div></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="card-block card-block-last">
+          <div class="block-header">
+            <span class="section-eyebrow">Validated Sample Envelope (Synthetic)</span>
+            <span class="verdict-badge verdict-pass mono">SCHEMA PASS</span>
+          </div>
+          <pre id="executor-json-viewer" class="json-code mono" aria-label="Validated Executor agent_status JSON"></pre>
+        </div>
+      </section>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 3: #char=auditor (Audit Verdict Ring · read_only_audit)        -->
+    <!-- =================================================================== -->
+    <main id="view-auditor" class="workspace-grid role-view" hidden>
+      <section class="glass-card spotlight-card" aria-labelledby="auditor-heading">
+        <div class="card-block">
+          <div class="block-header">
+            <div>
+              <h2 id="auditor-heading" class="block-title">Audit Verdict Ring</h2>
+              <p class="block-subtitle">Segmented outcome ring over discrete review history &mdash; zero ledger writes</p>
+            </div>
+            <span class="verdict-badge verdict-neutral mono">read_only_audit &middot; display_only</span>
+          </div>
+
+          <div class="orbit-ring-stage">
+            <canvas id="auditor-ring-canvas" class="role-ring-canvas" aria-label="Auditor read-only verdict ring"></canvas>
+          </div>
+
+          <div class="ring-legend mono">
+            <span><i class="lg-dot lg-done"></i>PASS</span>
+            <span><i class="lg-dot lg-notes"></i>PASS_WITH_NOTES</span>
+            <span><i class="lg-dot lg-fail"></i>FAIL</span>
+          </div>
+        </div>
+
+        <div class="card-block card-block-last">
+          <div class="block-header">
+            <span class="section-eyebrow">Simulate Review Outcome</span>
+            <span id="auditor-latest-badge" class="verdict-badge verdict-pass mono">LATEST: PASS</span>
+          </div>
+          <div class="preset-strip">
+            <button class="chip-btn" type="button" data-audit-sim="PASS">Record PASS</button>
+            <button class="chip-btn" type="button" data-audit-sim="PASS_WITH_NOTES">Record PASS_WITH_NOTES</button>
+            <button class="chip-btn chip-btn-danger" type="button" data-audit-sim="FAIL">Record FAIL</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-card spotlight-card" aria-labelledby="auditor-summary-heading">
+        <div class="card-block">
+          <div class="block-header">
+            <h2 id="auditor-summary-heading" class="block-title">Verdict Tally &amp; Boundary</h2>
+            <span class="private-seal mono">xingtu.agent_status/0.1.0</span>
+          </div>
+
+          <div class="tally-row">
+            <div class="tally-cell">
+              <span class="tally-num mono" id="tally-pass">6</span>
+              <span class="tally-lbl mono">PASS</span>
+            </div>
+            <div class="tally-cell">
+              <span class="tally-num mono" id="tally-notes">2</span>
+              <span class="tally-lbl mono">PASS_WITH_NOTES</span>
+            </div>
+            <div class="tally-cell">
+              <span class="tally-num mono" id="tally-fail">1</span>
+              <span class="tally-lbl mono">FAIL</span>
+            </div>
+          </div>
+
+          <dl class="telemetry-table">
+            <div class="tel-line">
+              <dt>Latest Verdict</dt>
+              <dd><div id="auditor-latest-note" class="tel-note">Verification passed &middot; Zero write authority to Line A ledger</div></dd>
+            </div>
+            <div class="tel-line">
+              <dt>Write Access</dt>
+              <dd><div class="tel-code mono">read_only_audit (cannot mutate scores or approve bypasses)</div></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="card-block card-block-last">
+          <div class="block-header">
+            <span class="section-eyebrow">Validated Sample Envelope (Synthetic)</span>
+            <span class="verdict-badge verdict-pass mono">SCHEMA PASS</span>
+          </div>
+          <pre id="auditor-json-viewer" class="json-code mono" aria-label="Validated Auditor agent_status JSON"></pre>
+        </div>
+      </section>
+    </main>
   </div>
 
+  <script defer src="router.js"></script>
+  <script defer src="fixtures/agent_status.sample.js"></script>
   <script defer src="app.js"></script>
   <script defer src="starfield_fx.js"></script>
+  <script defer src="role_views.js"></script>
 </body>
 </html>

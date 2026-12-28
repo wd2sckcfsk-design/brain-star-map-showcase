@@ -192,6 +192,109 @@ class WebDemoStaticVerificationTests(unittest.TestCase):
             checked += 1
         self.assertGreaterEqual(checked, 13)
 
+    def test_router_whitelist_and_fallback_and_tier_rules(self) -> None:
+        node_bin = shutil.which("node")
+        self.assertIsNotNone(node_bin, "Node.js binary required for router.js unit tests")
+        probe = (
+            "const r = require('./web-demo/router.js');"
+            "const cases = {"
+            "  xingtu: r.parseRoute('#char=xingtu', ''),"
+            "  executor: r.parseRoute('#char=executor', '?fx=0'),"
+            "  auditor: r.parseRoute('#char=auditor', '?skipIntro=1'),"
+            "  legacyAg: r.parseRoute('#char=ag', ''),"
+            "  legacyBot: r.parseRoute('#char=bot', ''),"
+            "  unknown: r.parseRoute('#char=admin', ''),"
+            "  extraParam: r.parseRoute('#char=xingtu&x=1', ''),"
+            "  empty: r.parseRoute('', ''),"
+            "  t1: r.resolveTier({avgFrameMs: 11, prefersReducedMotion: false, fxDisabled: false}),"
+            "  t2: r.resolveTier({avgFrameMs: 20, prefersReducedMotion: false, fxDisabled: false}),"
+            "  t3Slow: r.resolveTier({avgFrameMs: 30, prefersReducedMotion: false, fxDisabled: false}),"
+            "  t3FxOff: r.resolveTier({avgFrameMs: 8, prefersReducedMotion: false, fxDisabled: true}),"
+            "  t3Reduced: r.resolveTier({avgFrameMs: 8, prefersReducedMotion: true, fxDisabled: false})"
+            "};"
+            "console.log(JSON.stringify(cases));"
+        )
+        proc = subprocess.run(
+            [str(node_bin), "-e", probe],
+            cwd=str(REPO_ROOT),
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=True,
+        )
+        data = json.loads(proc.stdout)
+        self.assertEqual(data["xingtu"], {"view": "character", "char": "xingtu", "fxDisabled": False, "skipIntro": False})
+        self.assertEqual(data["executor"], {"view": "character", "char": "executor", "fxDisabled": True, "skipIntro": False})
+        self.assertEqual(data["auditor"], {"view": "character", "char": "auditor", "fxDisabled": False, "skipIntro": True})
+        for bad_key in ("legacyAg", "legacyBot", "unknown", "extraParam", "empty"):
+            self.assertEqual(data[bad_key]["view"], "scene", bad_key)
+            self.assertIsNone(data[bad_key]["char"], bad_key)
+        self.assertEqual(data["t1"], "T1")
+        self.assertEqual(data["t2"], "T2")
+        self.assertEqual(data["t3Slow"], "T3")
+        self.assertEqual(data["t3FxOff"], "T3")
+        self.assertEqual(data["t3Reduced"], "T3")
+
+    def test_agent_status_sample_fixture_passes_authoritative_contract(self) -> None:
+        node_bin = shutil.which("node")
+        self.assertIsNotNone(node_bin, "Node.js binary required for fixture parity check")
+        as_dir = REPO_ROOT / "contracts" / "agent_status" / "v0"
+        if str(as_dir) not in sys.path:
+            sys.path.insert(0, str(as_dir))
+        import agent_status_contract as asc  # noqa: PLC0415
+
+        proc = subprocess.run(
+            [str(node_bin), "-e", "console.log(JSON.stringify(require('./web-demo/fixtures/agent_status.sample.js')));"],
+            cwd=str(REPO_ROOT),
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=True,
+        )
+        fixture = json.loads(proc.stdout)
+        self.assertEqual(set(fixture.keys()), {"executor", "auditor"})
+        for role, envelope in fixture.items():
+            asc.check_outbound(envelope)
+            self.assertEqual(envelope["body"]["agent"], role)
+            self.assertEqual(envelope["body"]["evidence_tier"], "display_only")
+
+    def test_zero_fetch_calls_eso_credit_and_preblurred_backdrop(self) -> None:
+        fetch_token = "fet" + "ch("
+        for path in WEB_DIR.rglob("*"):
+            if not path.is_file() or path.suffix.lower() not in {".html", ".css", ".js"}:
+                continue
+            text = path.read_text(encoding="utf-8")
+            self.assertNotIn(fetch_token, text, f"Network call forbidden in offline web-demo: {path}")
+
+        html_text = (WEB_DIR / "index.html").read_text(encoding="utf-8")
+        self.assertIn("Photo: ESO/M. Zamani", html_text)
+        self.assertIn("CC BY 4.0", html_text)
+
+        css_text = (WEB_DIR / "styles.css").read_text(encoding="utf-8")
+        self.assertNotIn("blur(14px)", css_text, "Real-time blur(14px) should be replaced by hero-bg-blur.jpg")
+
+        blur_path = WEB_DIR / "assets" / "hero-bg-blur.jpg"
+        self.assertTrue(blur_path.is_file(), "Pre-blurred backdrop web-demo/assets/hero-bg-blur.jpg missing")
+        raw = blur_path.read_bytes()
+        self.assertTrue(raw.startswith(b"\xff\xd8\xff"))
+        # Parse JPEG SOF0/SOF2 marker to verify width == 1280
+        i = 2
+        width = None
+        while i + 9 < len(raw):
+            if raw[i] != 0xFF:
+                i += 1
+                continue
+            marker = raw[i + 1]
+            if marker in (0xC0, 0xC2):
+                width = int.from_bytes(raw[i + 7 : i + 9], "big")
+                break
+            if marker in (0xD8, 0xD9):
+                i += 2
+                continue
+            seg_len = int.from_bytes(raw[i + 2 : i + 4], "big")
+            i += 2 + seg_len
+        self.assertEqual(width, 1280, f"Expected 1280px width on hero-bg-blur.jpg, got {width}")
+
 
 if __name__ == "__main__":
     unittest.main()
